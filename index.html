@@ -22,6 +22,7 @@ nav{gap:16px;flex-wrap:wrap}nav button{padding:5px 0;font-size:14px}
 .thumb,.thumb img{width:100%;height:210px;object-fit:cover;border-radius:9px;margin-bottom:10px}
 @media(max-width:850px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}nav{gap:3px 15px}}
 @media(max-width:600px){.board{grid-template-columns:1fr}.day{padding:4px;text-align:center;min-height:55px}.day b{float:none;display:block}.day span{display:none}.calendar small{font-size:9px}nav button{font-size:13px}}
+.assignee{display:flex;align-items:center;gap:7px;font-size:13px;margin:7px 0;color:#45645b;overflow-wrap:anywhere}.assignee b{color:#17483b;margin-left:3px}.assignee svg{flex:none}.vacant b{color:#85551a}
 </style>
 <header><div><strong>⌂ &nbsp; Renovation Tracker</strong><button id=mode onclick="toggleDemo()"></button></div><nav></nav></header>
 <main>Opening local storage…</main><dialog></dialog><div id=notice role=status></div>
@@ -130,7 +131,7 @@ function budgetTable(){
 }
 function card(x,compact=false){
  const y=linked(x), overdue=x.date&&x.date<today()&&(x.t===5&&x.status!=='Done'||x.payment==='Unpaid')
- const details=[nameOf(y.vendor),nameOf(y.room),nameOf(y.category)!==nameOf(y.room)?nameOf(y.category):'',nameOf(x.contract),x.owner,x.trade,x.phone,x.email,x.kind,x.priority,x.date].filter(Boolean)
+ const details=[nameOf(y.vendor),nameOf(y.room),nameOf(y.category)!==nameOf(y.room)?nameOf(y.category):'',nameOf(x.contract),x.t===5?'':x.owner,x.trade,x.phone,x.email,x.kind,x.priority,x.date].filter(Boolean)
  const status=x.payment||x.approval||x.status
  let related=''
  if(!compact&&[7,8,3,1].includes(x.t)){
@@ -138,6 +139,7 @@ function card(x,compact=false){
  if(a.length)related=`<details><summary>${a.length} linked records · ${money(costs(a).settled)} paid</summary>${a.map(z=>card(z,true)).join('')}</details>`
  }
  return `<div class=row><div class=line>${btn(x.name,`edit(${x.t},'${x.id}')`)} ${x.amount!=null?'<b>'+money(x.amount)+'</b>':''}</div>
+ ${x.t===5?`<div class="assignee${x.owner?'':' vacant'}"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="6" r="3.5"/><path d="M3 18v-2a7 5 0 0 1 14 0v2"/></svg><div>Assignee <b>${esc(x.owner||'Unassigned')}</b></div></div>`:''}
  <span>${esc(details.join(' · '))}</span>${x.scope?'<p>'+esc(x.scope)+'</p>':''}
  ${x.extras?'<p>With extras '+money(x.amount+x.extras)+'</p>':''}
  <div class=line>${status?'<small class="pill '+(overdue?'warn':'')+'">'+esc(status)+(overdue?' · overdue':'')+'</small>':''}
