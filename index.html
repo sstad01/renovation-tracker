@@ -1,0 +1,515 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Renovation Tracker • Renovation notebook</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#203a33;font:15px/1.55 Arial,sans-serif}header{background:#163e34;color:white;padding:24px 5% 0}header div,nav,main{max-width:1060px;margin:auto}header div,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}header strong{font:24px Georgia}small,label{font: bold 11px Arial;letter-spacing:1.4px;text-transform:uppercase}header small{color:#d7e6bd}nav{display:flex;overflow:auto;gap:28px;margin-top:16px}button,select{cursor:pointer;font:inherit;color:inherit;background:none;border:0;padding:0}nav button{padding:10px 0;border-bottom:3px solid transparent;color:#bed1ca;white-space:nowrap}nav .on{color:white;border-color:#e8ba78}main{padding:30px 0;width:90%}h1,h2,p{margin:0 0 12px}h1{font:40px Georgia;letter-spacing:-1px}h2{font:24px Georgia}p,label{color:#526960}.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}article{background:white;border:1px solid #dedfd6;border-radius:16px;padding:24px;margin-bottom:18px;break-inside:avoid}.hero{background:#e1eadb;position:relative;overflow:hidden;padding:28px}.hero svg{position:absolute;width:39%;right:2%;bottom:0;color:#63826f}.amount{font:44px Georgia;margin:8px 0}.bar{height:14px;display:flex;background:#eeeae0;border-radius:6px;overflow:hidden;margin:22px 0}.bar i{background:#237362;width:30%}.bar i+i{background:#e6b36c;width:35%}.bar i+i+i{background:#c2d4bb;width:25%}.row{padding:14px 0;border-top:1px solid #e8ebe4}.row span{display:block;font-size:13px;color:#64736d}.pill,select{background:#edf2e9;color:#31594c;border-radius:8px;padding:5px 9px;font-size:13px;white-space:nowrap}.warn{background:#fff1dc;color:#8d5318}.link,a{color:#18604e;font-weight:bold;text-decoration:underline;text-underline-offset:4px}.action{background:#194e41;color:white;border-radius:9px;padding:9px 15px}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right}td,th{padding:13px 8px;border-bottom:1px solid #eee}td:first-child,th:first-child{text-align:left}.scroll{overflow:auto}input{accent-color:#246556;width:18px;height:18px;vertical-align:middle}.paper{background:#faf8f2;padding:24px;border:1px solid #e4dfd5;font-family:Georgia}footer{font-size:13px;color:#64736d}section{display:none}section.show{display:block}
+@media screen and (max-width:760px){.grid{display:block}header strong{font-size:19px}header small{font-size:9px}nav{gap:18px}article,.hero{padding:16px}.hero svg{opacity:.17}h1{font-size:32px}.amount{font-size:34px}.line{flex-wrap:wrap}body{font-size:14px}}
+@media print{nav,footer{display:none}section{display:block;break-after:page}header{padding:12px}main{width:100%;padding:12px}body{font-size:13px;print-color-adjust:exact}article{padding:16px}.scroll{overflow:visible}}
+
+.line{flex-wrap:wrap}article{min-width:0;overflow-wrap:anywhere}nav button{flex-shrink:0}nav{gap:22px;padding-bottom:3px}dialog{width:min(530px,96vw);border:0;border-radius:18px;color:inherit;padding:25px}dialog::backdrop{background:#102e29aa}input,textarea,select{display:block;width:100%;height:auto;background:#fafbf8;border:1px solid #ccd6ce;border-radius:8px;padding:10px;color:inherit;font:16px Arial;margin:5px 0 12px;min-width:0}form label{display:block;font:14px Arial;letter-spacing:0;text-transform:none}textarea{height:76px}.filters>*{flex:1;min-width:130px}.pill{display:inline-block}.action:hover{background:#25755d}.link{text-align:left}button:hover{text-decoration:underline}.row:first-child{border:none}.amount{font-size:clamp(29px,4vw,44px)}.hero h1{margin:12px 0 20px}.hero svg{pointer-events:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.muted{color:#607269}.bad{color:#a24125}.bar i{flex:none}footer{margin:18px 0}summary{cursor:pointer}iframe{width:100%;height:60vh;border:0}dialog:has(iframe){width:900px}button{min-height:32px}h1{margin:0}main>.line{margin-bottom:18px}.row span{margin-top:4px}details{margin-top:12px}header div{flex-wrap:wrap}#mode{font-size:13px;color:#ecdeb8}#notice{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#173c32;color:white;border-radius:10px;padding:12px;z-index:10}#notice:empty{display:none}
+nav{gap:16px;flex-wrap:wrap}nav button{padding:5px 0;font-size:14px}
+.board,.tiles,.calendar{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.tiles{grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr))}
+.lane{display:block;background:#e8ebe3;border-radius:14px;padding:12px;border-top:4px solid #aebcac}
+.lane:nth-child(2){border-color:#5c91ac}.lane:nth-child(3){border-color:#e0ae64}.lane:nth-child(4){border-color:#398069}
+.lane article{padding:12px;margin:14px 0;cursor:grab}
+.lane .row{padding:0}.lane select{font-size:14px;margin:12px 0 0}
+.step{display:flex;align-items:center;gap:8px;font:14px Arial;letter-spacing:0;text-transform:none;margin:10px 0}
+.step input{margin:0;width:17px;height:17px;flex:none}
+.calendar{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:10px;text-align:center}
+.day{background:#f2f4ee;min-height:76px;border-radius:6px;padding:6px;text-align:left;align-content:start}
+.day b{float:right;background:#d3e5cf;color:#244736;border-radius:12px;padding:0 6px;font-size:12px}
+.day span{display:block;font-size:12px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.now{outline:2px solid #598e76}.chosen{background:#194e41;color:white}
+.thumb,.thumb img{width:100%;height:210px;object-fit:cover;border-radius:9px;margin-bottom:10px}
+@media(max-width:850px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}nav{gap:3px 15px}}
+@media(max-width:600px){.board{grid-template-columns:1fr}.day{padding:4px;text-align:center;min-height:55px}.day b{float:none;display:block}.day span{display:none}.calendar small{font-size:9px}nav button{font-size:13px}}
+</style>
+<header><div><strong>⌂ &nbsp; Renovation Tracker</strong><button id=mode onclick="toggleDemo()"></button></div><nav></nav></header>
+<main>Opening local storage…</main><dialog></dialog><div id=notice role=status></div>
+<template id=house><svg viewBox="0 0 400 174" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 161H400M36 161V88H17L94 20H278L367 89H344V161M36 88L96 35L158 88V161M94 20L172 89H367M177 161V106H324V161M177 119H324M177 133H324M177 147H324M61 160V104H96V160M113 106H143V138H113ZM128 106V138M113 122H143M83 68H106V87H83ZM258 20V4H277V20M46 94H151M156 58H322M172 81H354M145 47H308M130 35H292M165 70H337"/></svg></template>
+<script src="config.js"></script><script>
+const $=q=>document.querySelector(q), main=$('main'), modal=$('dialog')
+const tabs=['Overview','Budget','Expenses','Estimates','Changes','Tasks','Documents','Contacts','Rooms','Backup']
+const types=['','Category','Expense','Estimate','Change order','Task','Document','Contact','Room']
+const schemas=[[],['budget','remaining'],['amount','contract','category','room','vendor','payment','date','file'],['amount','extras','category','room','vendor','approval','date','scope','file'],['amount','contract','category','room','vendor','approval','date','file'],['room','vendor','owner','status','date','priority','file'],['kind','room','vendor','category','file'],['trade','phone','email'],[]]
+const labels={remaining:'Other work still to book ($)',budget:'Allocated budget ($)',amount:'Amount incl. tax ($)',extras:'Excluded costs for comparison ($)',contract:'Against accepted estimate',vendor:'Contact / contractor',scope:'Inclusions, exclusions and lead time',owner:'Assigned to',file:'Attach PDF, image or office file (up to 15 MB)'}
+const options={approval:['Review','Accepted','Rejected'],payment:['Paid','Unpaid'],priority:['Normal','High','Low'],status:['To do','In progress','Blocked','Done'],kind:['Estimate','Receipt','Invoice','Contract','Plan','Permit','Warranty','Photo','Other']}
+const refs={category:1,room:8,vendor:7,contract:3}
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const money=n=>(n/100).toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:n%100?2:0})
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10)
+let db,live=[],demo=false,rows=[],page=0,version=0,query='',filter='',timer
+const get=id=>rows.find(x=>x.id===id), list=t=>rows.filter(x=>x.t===t),nameOf=id=>get(id)?.name||''
+const sum=(a,f)=>a.reduce((v,x)=>v+f(x),0),linked=x=>get(x.contract)||x
+const paid=x=>x.payment==='Paid',accepted=x=>x.approval==='Accepted'
+function costs(a){
+ const expenses=a.filter(x=>x.t===2), settled=sum(expenses.filter(paid),x=>x.amount)
+ const billed=sum(expenses.filter(x=>!x.contract&&!paid(x)),x=>x.amount)
+ const work=sum(a.filter(x=>x.t===3&&accepted(x)),c=>{
+ const total=c.amount+sum(list(4).filter(x=>x.contract===c.id&&accepted(x)),x=>x.amount)
+ const bills=list(2).filter(x=>x.contract===c.id)
+ return Math.max(total,sum(bills,x=>x.amount))-sum(bills.filter(paid),x=>x.amount)})
+ const unpaid=work+billed+sum(a.filter(x=>x.t===4&&!x.contract&&accepted(x)),x=>x.amount)
+ const cats=a.filter(x=>x.t===1),budget=sum(cats,x=>x.budget),remaining=sum(cats,x=>x.remaining),forecast=settled+unpaid+remaining
+ return {budget,settled,unpaid,remaining,forecast,left:budget-forecast}
+}
+function toast(s){clearTimeout(timer);$('#notice').textContent=s;timer=setTimeout(()=>$('#notice').textContent='',3500)}
+function request(r){return new Promise((yes,no)=>{r.onsuccess=()=>yes(r.result);r.onerror=()=>no(r.error)})}
+async function start(){
+ const r=indexedDB.open('RenovationTracker',1);r.onupgradeneeded=()=>r.result.createObjectStore('project')
+ db=await request(r)
+ const data=await request(db.transaction('project').objectStore('project').get(1))
+ if(data){journal=data.journal||[];live=data.rows;version=data.version}
+ rows=live;render()
+}
+async function save(next,reason='',imported=[]){
+ if(busy)return
+ if(!demo&&!actor&&!identify())return
+ const diff=changes(next)
+ const entry={actor:demo?'Sample':actor,at:new Date().toISOString(),reason,changes:diff}
+ const log=[...(diff.length?[entry]:[]),...historyList(),...imported.filter(e=>!journal.some(z=>z.at===e.at))]
+ busy=true
+ try{
+ if(cloud&&!demo){await cloud.write(next,log);live=next;version++}
+ else
+ if(!demo){
+ try{
+ const tr=db.transaction('project','readwrite'),s=tr.objectStore('project')
+ const done=new Promise((ok,no)=>{tr.oncomplete=ok;tr.onabort=()=>no(tr.error)})
+ if(((await request(s.get(1)))?.version||0)!==version)return alert('Another tab made changes. Reload before editing.')
+ s.put({rows:next,journal:log,version:version+1},1);await done;version++;live=next
+ }catch(e){return alert('Could not save locally. Check available browser storage. '+e)}
+ }
+ if(demo)sampleLog=log;else journal=log
+ rows=next;modal.close();render();toast(demo?'Sample updated':cloud?'Saved':'Saved on this device')
+ }catch(e){alert('Save failed. '+e.message)}finally{busy=false}
+}
+function toggleDemo(){
+ if(busy)return;sampleLog=[];toast('');demo=!demo
+ rows=demo?[
+ {id:'a',t:1,name:'Kitchen',budget:3500000,remaining:1400000},
+ {id:'b',t:1,name:'Electrical',budget:1200000,remaining:0},
+ {id:'c',t:1,name:'Reserve',budget:500000,remaining:0},
+ {id:'d',t:7,name:'Elm Electric',trade:'Electrical'},
+ {id:'e',t:8,name:'Kitchen'},
+ {id:'f',t:3,name:'Rough-in',category:'b',vendor:'d',amount:1200000,approval:'Accepted'},
+ {id:'g',t:2,name:'Deposit',contract:'f',amount:400000,payment:'Paid'},
+ {id:'h',t:2,name:'Progress invoice',contract:'f',amount:300000,payment:'Unpaid',date:today()},
+ {id:'i',t:5,name:'Confirm inspection date',owner:'Site lead',vendor:'d',status:'To do',date:today(),priority:'High'},
+ {id:'m',t:5,name:'Prepare cabinet layout',room:'e',owner:'Owner',status:'In progress',priority:'Normal',checklist:'[x] Measure wall\nConfirm outlets'},
+ {id:'n',t:5,name:'Order backsplash',room:'e',owner:'Owner',status:'Blocked',priority:'Normal',notes:'Waiting for tile samples'},
+ {id:'o',t:5,name:'Remove old cabinets',room:'e',owner:'Site lead',status:'Done',priority:'Normal'},
+ {id:'p',t:10,name:'Electrical walkthrough',event:'Site visit',date:today(),time:'10:30',vendor:'d'},
+ {id:'q',t:12,name:'Brushed brass pulls',selection:'Ordered',quantity:16,price:1250,room:'e',date:today(),sku:'128 mm'},
+ {id:'j',t:3,name:'Cabinets · Oak Workshop',room:'e',category:'a',amount:1280000,extras:200000,scope:'Installation excluded',approval:'Review'},
+ {id:'k',t:3,name:'Cabinets · Mill House',room:'e',category:'a',amount:1360000,extras:0,scope:'Installation included',approval:'Review'}
+ ]:live;go(0)
+}
+function go(n){focusId="";page=n;roomFilter=day='';month=today().slice(0,7);filter=query='';render();scrollTo(0,0)}
+const btn=(label,action,cls='link')=>`<button type=button class="${cls}" onclick="${action}">${esc(label)}</button>`
+const add=t=>btn('+ '+types[t],`edit(${t})`,'action')
+const line=(a,b)=>`<div class="row line"><div>${a}</div>${b}</div>`
+const metrics={budget:'Budget',settled:'Paid',unpaid:'Committed, unpaid',remaining:'Still to book',forecast:'Forecast',left:'Cushion'}
+const value=(k,n)=>`<b class="${k==='left'&&n<0?'bad':''}">${money(n)}</b>`
+function overview(){
+ const c=costs(rows),total=Math.max(1,c.forecast,c.budget)
+ const tasks=list(5).filter(x=>x.status!=='Done').sort(byDate), invoices=list(2).filter(x=>!paid(x)).sort(byDate), bids=list(3).filter(x=>x.approval==='Review')
+ const attention=[...tasks,...invoices].sort(byDate).concat(bids)
+ return `<article class=hero>${$('#house').innerHTML}<label>${demo?'Sample project':'Renovation overview'}</label><h1>${esc(projectName)}</h1>${add(2)} &nbsp; ${add(5)}</article>
+ <div class=grid><article><div class=line><h2>Cost forecast</h2>${btn('Budget →','go(1)')}</div><div class=amount>${money(c.forecast)}</div><p>of ${money(c.budget)} allocated</p><div class=bar>${[c.settled,c.unpaid,c.remaining].map(v=>`<i style="width:${100*v/total}%"></i>`).join('')}</div>${['settled','unpaid','remaining','left'].map(k=>line(metrics[k],value(k,c[k]))).join('')}</article>
+ <article><h2>${rows.length?'Needs your attention':'Start your renovation'}</h2>${!rows.length?[[1,'Set a budget by trade or room'],[7,'Add your first contractor'],[3,'Save a quote and attach its PDF'],[6,'Upload a property document']].map(([t,s])=>line(btn(s,'edit('+t+')'),'↗')).join(''):attention.slice(0,5).map(x=>card(x,true)).join('')||'All caught up.'}</article></div>
+ <article class=line>${[[5,tasks.length+' open tasks'],[2,money(sum(invoices,x=>x.amount))+' due'],[3,bids.length+' bids to review'],[6,rows.filter(x=>x.file).length+' files']].map(([i,s])=>btn(s+' →','go('+i+')')).join('')}</article>`
+}
+const byDate=(a,b)=>(a.date||'z').localeCompare(b.date||'z')
+function budgetTable(){
+ const keys=Object.keys(metrics)
+ function row(x){
+ const c=costs(x?rows.filter(y=>y===x||linked(y).category===x.id):rows)
+ return '<tr><td>'+(x?btn(x.name,`edit(1,'${x.id}')`):'Project total')+keys.map(k=>'<td>'+value(k,c[k])).join('')
+ }
+ return `<article class=scroll><table><tr><th>Category${Object.values(metrics).map(s=>'<th>'+s).join('')}${list(1).map(row).join('')}${row()}</table></article><p>Forecast includes payments, unpaid commitments and work still to book. Review the remaining estimate after changes or cancellations. Reversing approval does not restore allowances. Project totals include uncategorized costs.</p>`
+}
+function card(x,compact=false){
+ const y=linked(x), overdue=x.date&&x.date<today()&&(x.t===5&&x.status!=='Done'||x.payment==='Unpaid')
+ const details=[nameOf(y.vendor),nameOf(y.room),nameOf(y.category)!==nameOf(y.room)?nameOf(y.category):'',nameOf(x.contract),x.owner,x.trade,x.phone,x.email,x.kind,x.priority,x.date].filter(Boolean)
+ const status=x.payment||x.approval||x.status
+ let related=''
+ if(!compact&&[7,8,3,1].includes(x.t)){
+ const a=rows.filter(z=>z!==x&&(x.t===3?z.contract===x.id:linked(z)[{7:'vendor',8:'room',1:'category'}[x.t]]===x.id))
+ if(a.length)related=`<details><summary>${a.length} linked records · ${money(costs(a).settled)} paid</summary>${a.map(z=>card(z,true)).join('')}</details>`
+ }
+ return `<div class=row><div class=line>${btn(x.name,`edit(${x.t},'${x.id}')`)} ${x.amount!=null?'<b>'+money(x.amount)+'</b>':''}</div>
+ <span>${esc(details.join(' · '))}</span>${x.scope?'<p>'+esc(x.scope)+'</p>':''}
+ ${x.extras?'<p>With extras '+money(x.amount+x.extras)+'</p>':''}
+ <div class=line>${status?'<small class="pill '+(overdue?'warn':'')+'">'+esc(status)+(overdue?' · overdue':'')+'</small>':''}
+ ${x.file?btn('↗ '+x.file.name,`view('${x.id}')`):''}
+ ${x.t===5&&!compact&&x.notes?'<p>'+esc(x.notes)+'</p>':''}
+ ${x.t===5?btn(x.status==='Done'?'Reopen':'✓ Complete',`complete('${x.id}')`):''}
+ ${x.t===3&&accepted(x)?btn('+ Payment',`edit(2,'','${x.id}')`):''}</div>${related}</div>`
+}
+function complete(id){save(rows.map(x=>x.id===id?{...x,status:x.status==='Done'?'To do':'Done'}:x))}
+function results(){
+ let a=page===6?rows.filter(x=>x.file):list(page)
+ if(page===10)a=rows.filter(x=>x.t===10||x.t===5||x.payment==='Unpaid'||x.approval==='Review'&&x.t===3||x.selection==='Ordered')
+ if(page===11)a=rows.filter(isPhoto)
+ if(roomFilter)a=a.filter(x=>linked(x).room===roomFilter)
+ if(page===5)a.sort(byDate)
+ a=a.filter(x=>[x.name,x.notes,x.sku,x.event,x.scope,x.owner,x.kind,x.trade,x.file?.name,...Object.keys(refs).map(k=>nameOf(linked(x)[k]))].join(' ').toLowerCase().includes(query.toLowerCase())&&(!filter||[x.status,x.payment,x.approval,x.stage,x.selection].includes(filter)))
+ $('#records').innerHTML=page===10?calendar(a):page===5&&board?taskBoard(a):page===11&&a.length?gallery(a):page===12&&a.length?materials(a):a.length?(page===3?'<div class=grid>'+a.map(x=>'<article>'+card(x)+'</article>').join('')+'</div>':'<article>'+a.map(x=>card(x)).join('')+'</article>'):'<article>'+(filter||query?'No matches.':'No records yet. Use the add button above.')+'</article>'
+}
+function render(){
+ $('#mode').textContent=demo?'Sample data · Return to my project':'Shared project · Explore sample'
+ $('nav').innerHTML=[0,5,10,11,12,1,2,3,4,6,7,8,13,14,9].map(i=>btn(tabs[i],'go('+i+')',page===i?'on':'')).join('')
+ $('nav .on').scrollIntoView({block:'nearest',inline:'nearest'})
+ const statuses=options[({2:'payment',3:'approval',4:'approval',5:'status',11:'stage',12:'selection'})[page]]
+ main.innerHTML=(page===0?overview()+recent():page>=13?stream():page===9?backupPage():`<div class=line><h1>${tabs[page]}</h1>${page===5?btn(board?'List view':'Board view','board=!board;render()'):''}${add(page)}</div>
+ ${page===1?budgetTable():''}${page===3?'<p>Search by scope or room to compare bids. Only accepted quotes count toward commitments.</p>':''}
+ ${page===10?'<p>Pick a day to add events. Also shows task deadlines, unpaid invoices, quote expirations and expected deliveries.</p>':page===11?'<p>Photos and image attachments from across the project, newest first.</p>':page===5?'<p>Drag tasks between columns or use the status menu. Open a task to assign it or add checklist steps.</p>':''}
+ <div class="line filters">${[5,10,11,12].includes(page)?roomPicker():''}<input aria-label="Search records" placeholder="Search ${tabs[page].toLowerCase()}…" value="${esc(query)}" oninput="query=this.value;results()">${statuses?'<select aria-label="Filter status" onchange="filter=this.value;results()"><option value="">All statuses</option>'+statuses.map(s=>'<option '+(s===filter?'selected':'')+'>'+s+'</option>').join('')+'</select>':''}</div><div id=records></div>`)+`<footer>${demo?'Sample records only · Changes discarded on exit':'Shared project · Back up regularly'} &nbsp; ${btn('Backup','go(9)')}</footer>`
+ if($('#records'))results();if($('#feed'))feed()
+}
+const numeric=['amount','budget','remaining','extras','price']
+function field(k,x){
+ const v=x[k]??'',label=k==='date'?({11:'Photo date',12:'Expected delivery',5:'Due date',3:'Quote expiry',2:'Paid or due date'}[x.t]||'Date'):labels[k]||k[0].toUpperCase()+k.slice(1)
+ let input
+ if(refs[k]||options[k]){
+ const opts=options[k]?.map(s=>[s,s])||[['',k==='contract'?'Standalone':'None'],...list(refs[k]).filter(z=>k!=='contract'||accepted(z)).map(z=>[z.id,z.name])]
+ input=`<select name="${k}">${opts.map(([id,s])=>`<option value="${esc(id)}" ${v===id?'selected':''}>${esc(s)}</option>`).join('')}</select>`
+ }else if(numeric.includes(k))input=`<input required name="${k}" type=number min=0 max=999999999 step=.01 value="${v===''?(k==='amount'?'':0):v/100}">`
+ else if(k==='quantity')input=`<input name=quantity type=number min=.001 max=100000 step=.001 required value="${esc(v)}">`
+ else if(k==='file'&&x.t===11)input=`<input name=file type=file accept="image/jpeg,image/png,image/webp" ${v?'':'required'}>`
+ else if(k==='file')input=`<input name=file type=file accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx,.xlsx,.csv,.txt" ${x.t===6&&!v?'required':''}>${v?'Replace '+esc(v.name):''}`
+ else if(k==='checklist'||k==='notes'||k==='scope')input=`<textarea name="${k}">${esc(v)}</textarea>`
+ else input=`<input name="${k}" type="${['email','date','url','time'].includes(k)?k:'text'}" ${k==='date'&&[10,11].includes(x.t)?'required':''} ${k==='name'?'required pattern=".*\\S.*"':''} value="${esc(v)}">`
+ return '<label>'+label+input+'</label>'
+}
+function edit(t,id='',contract='',defaults={}){
+ const x=get(id)||{t,contract,quantity:1,room:roomFilter,date:t===10?day||(month===today().slice(0,7)?today():month+'-01'):t===11?today():'',...defaults}
+ modal.innerHTML=`<div class=line><h2>${id?'Edit':'New'} ${types[t].toLowerCase()}</h2>${btn('Close','modal.close()')}</div>${id?btn('Record history','showHistory("'+id+'")'.replaceAll('"',"'")):''}<p id=modified></p><form>
+ ${['name',...schemas[t],'notes'].map(k=>field(k,x)).join('')}
+ ${t===1?'<p>Still to book covers future work outside accepted estimates and recorded expenses.</p>':''}
+ ${t===3?'<p>Acceptance commits the quoted amount. Adjust still-to-book costs separately for extras or replaced allowances.</p>':''}
+ <div class=line>${id?btn('Delete',`removeRow('${id}')`,'bad'):''}<button class=action>Save</button></div></form>`
+ const last=id&&entries().find(z=>z.x.id===id)
+ if(last)$('#modified').textContent='Last changed by '+last.e.actor+' · '+new Date(last.e.at).toLocaleString()
+ const form=$('form')
+ if(t===3&&!accepted(x)){
+ const box=document.createElement('label')
+ form.elements.approval.parentElement.after(box)
+ const update=()=>{
+ const c=get(form.elements.category.value)
+ box.innerHTML=''
+ if(c?.remaining&&form.elements.approval.value==='Accepted'){
+ box.innerHTML='<br>Allowance replaced by this quote ($)<input type=number min=0 step=.01 name=release required>Enter zero for unplanned work or the original allowance for this scope. Remaining before approval: '+money(c.remaining)+'<br><br>'
+ const input=form.elements.release
+ input.max=c.remaining/100
+ input.value=Math.min(c.remaining/100,Number(form.elements.amount.value))
+ }
+ }
+ for(const k of ['approval','category','amount'])form.elements[k].onchange=update
+ }
+
+ if(form.elements.contract){
+ const sync=()=>{for(const k of ['category','vendor','room'])form.elements[k].parentElement.hidden=!!form.elements.contract.value}
+ form.elements.contract.onchange=sync;sync()
+ }
+ form.onsubmit=async e=>{
+ e.preventDefault()
+ const data=new FormData(form),next={t,id:id||crypto.randomUUID()}
+ for(const [k,v] of data)if(k!=='file'&&k!=='release')next[k]=numeric.includes(k)?Math.round(Number(v)*100):v.trim()
+ if(next.contract)for(const k of ['category','vendor','room'])delete next[k]
+ if(t===3&&id&&!accepted(next)&&rows.some(z=>z.contract===id))return alert('Unlink payments and changes first.')
+ const f=data.get('file')
+ if(f?.name){
+ if(t===11){
+ if(!/\.(png|webp|jpe?g)$/i.test(f.name))return alert('Choose a JPEG, PNG or WebP photo.')
+ try{(await createImageBitmap(f)).close()}catch{return alert('Cannot read photo. Choose another image.')}
+ }
+ if(f.size>15*1024*1024||!f.size)return alert('Choose a nonempty file up to 15 MB.')
+ const reader=new FileReader()
+ const ready=new Promise((ok,no)=>{reader.onload=()=>ok(reader.result);reader.onerror=no})
+ reader.readAsDataURL(f)
+ next.file={name:f.name,data:await ready}
+ }else if(x.file)next.file=x.file
+ if(t===10){month=next.date.slice(0,7);day=next.date}
+ if(roomFilter&&next.room!==roomFilter)roomFilter=''
+ query=filter=''
+ const release=Math.round(Number(data.get('release'))*100)
+ const updated=id?rows.map(z=>z===x?next:z):[next,...rows]
+ save(updated.map(z=>release&&z.id===next.category?{...z,remaining:z.remaining-release}:z))
+ }
+ modal.showModal();modal.scrollTop=0
+}
+function removeRow(id){
+ if(rows.some(x=>Object.keys(refs).some(k=>x[k]===id)))return alert('Unlink dependent records first.')
+ if(confirm('Delete this record and any attached file?'))save(rows.filter(x=>x.id!==id))
+}
+function download(url,name){const a=document.createElement('a');a.href=url;a.download=name;a.click()}
+function view(id){
+ const f=get(id).file
+ const bytes=Uint8Array.from(atob(f.data.split(',')[1]),c=>c.charCodeAt(0))
+ const pdf=f.name.toLowerCase().endsWith('.pdf'),image=/\.(png|webp|jpe?g)$/i.test(f.name)
+ const url=URL.createObjectURL(new Blob([bytes],{type:pdf?'application/pdf':image?'image/'+f.name.split('.').pop():'application/octet-stream'}))
+ modal.innerHTML='<div class=line>'+btn('Close','modal.close()')+btn('Download',`download('${url}',get('${id}').file.name)`,'action')+'</div><p>'+esc(f.name)+'</p>'+(pdf?'<iframe title="PDF" src="'+url+'"></iframe>':image?'<img style="width:100%" src="'+url+'">':'Download to open this file.')
+ modal.onclose=()=>{URL.revokeObjectURL(url);modal.onclose=null}
+ modal.showModal()
+}
+function backupPage(){
+ return `<h1>Project backup</h1><br><article><h2>${esc(projectName)}</h2><p>${rows.length} records · ${rows.filter(x=>x.file).length} attachments</p><p>This backup includes everyone’s changes. Save a backup after each session. It includes deleted records, history, all files and financial details in plain, unencrypted form.</p>${btn('Download backup','backup()','action')}</article>${demo?'Exit sample mode to restore.':'<article><h2>Restore from backup</h2><p>Only use backups you created. Restoring replaces the current project.</p><input type=file aria-label="Choose backup" accept=".json" onchange="restore(this.files[0])"></article>'}`
+}
+function backup(){
+ const url=URL.createObjectURL(new Blob([JSON.stringify({format:'project1',rows,journal:historyList()})],{type:'application/json'}))
+ download(url,'Project-'+(demo?'sample-':'')+today()+'.json');setTimeout(()=>URL.revokeObjectURL(url),60000)
+}
+async function restore(file){
+ if(!file)return
+ try{
+ const data=JSON.parse(await file.text()),a=data.rows
+ if(data.format!=='project1'&&data.format!==String.fromCharCode(104,97,114,118,101,121,49)||!Array.isArray(a)||a.some(x=>!Number.isInteger(x.t)||x.t<1||x.t>12||x.t===9||typeof x.name!=='string'||typeof x.id!=='string'||!/^[\w-]+$/.test(x.id)||numeric.some(k=>k in x&&!Number.isSafeInteger(x[k]))||(x.file&&typeof x.file.data!=='string'))||new Set(a.map(x=>x.id)).size!==a.length)throw Error()
+ const log=data.journal||[]
+ if(!Array.isArray(log)||log.some(e=>!Array.isArray(e.changes)||e.changes.some(c=>!c.before&&!c.after||[c.before,c.after].some(x=>x&&(!/^[\w-]+$/.test(x.id)||!Number.isInteger(x.t)||!types[x.t])))))throw Error()
+ if(!demo&&confirm('Replace the current project with '+a.length+' records?'))await save(a,"Import",log)
+ }catch{alert('Invalid backup file.')}
+}
+tabs.push('Schedule','Photos','Materials')
+types.push('','Event','Photo','Material')
+schemas.push([],['event','date','time','room','vendor','owner','file'],['stage','date','room','file'],['selection','room','vendor','sku','quantity','price','date','url','expense','file'])
+schemas[5].push('checklist')
+Object.assign(labels,{checklist:'Checklist · One step per line, prefix completed steps with [x]',sku:'Model / color / SKU',price:'Unit price ($)',url:'Product link',expense:'Linked expense',quantity:'Quantity',stage:'Photo stage',selection:'Purchase status'})
+Object.assign(options,{event:['Milestone','Inspection','Delivery','Site visit','Work'],stage:['Before','During','After'],selection:['Considering','Selected','Ordered','Delivered','Installed','Returned']})
+refs.expense=2
+let board=true,roomFilter='',month=today().slice(0,7),day=''
+const isPhoto=x=>x.file&&/\.(png|webp|jpe?g)$/i.test(x.file.name)
+function roomPicker(){
+ return `<select aria-label="Filter by room" onchange="roomFilter=this.value;results()"><option value="">All rooms</option>${list(8).map(r=>`<option value="${r.id}" ${roomFilter===r.id?'selected':''}>${esc(r.name)}</option>`).join('')}</select>`
+}
+function patch(id,change){
+ if(get(id)?.t===5)save(rows.map(x=>x.id===id?{...x,...change}:x))
+}
+function steps(x){
+ return (x.checklist||'').split('\n').filter(Boolean).map((s,i)=>`<label class=step><input type=checkbox ${s.startsWith('[x]')?'checked':''} onchange="tick('${x.id}',${i})">${esc(s.replace(/^\[x\]\s*/,''))}</label>`).join('')
+}
+function tick(id,i){
+ const a=get(id).checklist.split('\n').filter(Boolean)
+ a[i]=a[i].startsWith('[x]')?a[i].slice(3).trim():'[x] '+a[i]
+ patch(id,{checklist:a.join('\n')})
+}
+function taskBoard(a){
+ return '<div class=board>'+options.status.map((s,i)=>{
+ const group=a.filter(x=>x.status===s)
+ return `<section class=lane ondragover="event.preventDefault()" ondrop="event.preventDefault();patch(event.dataTransfer.getData('text/plain'),{status:'${s}'})">
+ <div class=line><b>${s}</b><small>${group.length}</small></div>
+ ${group.map(x=>`<article draggable=true ondragstart="event.dataTransfer.setData('text/plain','${x.id}')">
+ ${card(x)}${steps(x)}<select aria-label="Move ${esc(x.name)}" onchange="patch('${x.id}',{status:this.value})">${options.status.map(v=>`<option ${v===s?'selected':''}>${v}</option>`).join('')}</select></article>`).join('')}
+ ${btn('+ Task',`edit(5,'','',{status:'${s}'})`)}
+ </section>`
+ }).join('')+'</div>'
+}
+function shiftMonth(n){
+ let d=new Date(month+'-01T12:00:00Z')
+ d.setUTCMonth(d.getUTCMonth()+n)
+ month=d.toISOString().slice(0,7);day='';results()
+}
+function calendar(a){
+ const d=new Date(month+'-01T12:00:00Z'), offset=d.getUTCDay()
+ const count=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate()
+ const events=a.filter(x=>x.date?.startsWith(month)).sort((x,y)=>byDate(x,y)||(x.time||'').localeCompare(y.time||''))
+ let grid=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(s=>'<small>'+s+'</small>').join('')+'<i></i>'.repeat(offset)
+ for(let i=1;i<=count;i++){
+ const key=month+'-'+String(i).padStart(2,'0'), items=events.filter(x=>x.date===key)
+ grid+=`<button class="day ${key===day?'chosen':''} ${key===today()?'now':''}" onclick="day=day==='${key}'?'':'${key}';results()">${i}${items.length?'<b>'+items.length+'</b>':''}${items.slice(0,2).map(x=>'<span>'+esc(x.name)+'</span>').join('')}</button>`
+ }
+ const shown=events.filter(x=>!day||x.date===day)
+ return `<article><div class=line>${btn('← Prev','shiftMonth(-1)')}<h2>${d.toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'})}</h2>${btn('Next →','shiftMonth(1)')}</div>
+ <div class=calendar>${grid}</div></article><article><div class=line><h2>${day||'Month agenda'}</h2>${day?btn('All dates',"day='';results()"):btn('Today',"day=today();month=day.slice(0,7);results()")}</div>
+ ${shown.map(x=>'<div class=row><label>'+esc([x.date,x.time,x.event||types[x.t]].filter(Boolean).join(' · '))+'</label>'+card(x)+'</div>').join('')||'<p>No scheduled items.</p>'}
+ ${btn('+ Event',"edit(10)")}</article>`
+}
+function gallery(a){
+ return '<div class=tiles>'+a.sort((x,y)=>(y.date||'').localeCompare(x.date||'')).map(x=>`<article>
+ <button class=thumb onclick="view('${x.id}')"><img loading=lazy src="${esc(x.file.data)}" alt="${esc(x.name)}"></button>
+ <small>${esc(x.stage||types[x.t])}</small>${card(x)}<p>${esc(x.notes)}</p></article>`).join('')+'</div>'
+}
+function materials(a){
+ const total=x=>Math.round(x.price*Number(x.quantity))
+ return `<article class=line><b>Selected through installed · ${money(sum(a.filter(x=>options.selection.slice(1,5).includes(x.selection)),total))}</b><span>Only expenses affect the budget.</span></article>
+ <div class=tiles>${a.map(x=>`<article><small>${esc(x.selection)}</small>${card(x)}
+ <p>${esc(x.sku)}<br>${esc(x.quantity)} × ${money(x.price)} = <b>${money(total(x))}</b></p>
+ ${/^https?:\/\//i.test(x.url)?'<a target="_blank" rel="noopener noreferrer" href="'+esc(x.url)+'">Product ↗</a>':''}
+ ${x.expense?btn('Expense · '+nameOf(x.expense),`edit(2,'${x.expense}')`):''}</article>`).join('')}</div>`
+}
+
+tabs.push('Activity','Recycle bin')
+let journal=[],sampleLog=[],actor=localStorage.getItem('projectActor')||'',focusId='',busy=false
+const historyList=()=>demo?sampleLog:journal
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
+function identify(){
+ const n=prompt('Name for the activity log on this device',actor)
+ if(!n?.trim())return false
+ actor=n.trim().slice(0,60);localStorage.setItem('projectActor',actor);render();return true
+}
+function changes(next){
+ const prev=new Map(rows.map(x=>[x.id,x])),after=new Map(next.map(x=>[x.id,x]))
+ return Array.from(new Set([...prev.keys(),...after.keys()])).map(id=>({before:prev.get(id)||null,after:after.get(id)||null})).filter(c=>!same(c.before,c.after))
+}
+function action(c){return !c.before?'Added':!c.after?'Deleted':'Edited'}
+function entries(){
+ return historyList().flatMap((e,i)=>e.changes.map((c,j)=>({e,c,i,j,x:c.after||c.before})))
+}
+function showHistory(id){modal.close();go(13);focusId=id;render()}
+function canUndo(e){return e.changes.every(c=>same(get((c.after||c.before).id)||null,c.after))}
+function recover(i,j){
+ const e=historyList()[i],restore=j!==undefined
+ if(!restore&&!canUndo(e))return alert('A record has changed since this edit.')
+ const group=restore?[e.changes[j]]:e.changes
+ let next=rows.slice()
+ for(const c of group){
+ const id=(c.before||c.after).id
+ if(restore&&get(id))return
+ next=next.filter(x=>x.id!==id)
+ if(c.before)next.push(c.before)
+ }
+ for(const x of next)for(const [k,t] of Object.entries(refs)){
+ if(x[k]&&!next.some(y=>y.id===x[k]&&y.t===t&&(k!=='contract'||accepted(y))))return alert('Restore linked records first or remove dependent links on '+x.name+'.')
+ }
+ if(confirm(restore?'Restore '+group[0].before.name+'?':'Undo this save, affecting '+group.length+' record(s)?'))save(next,restore?'Restored':'Undo')
+}
+function delta(c){
+ const a=c.before||{},b=c.after||{}
+ function display(k,v){
+ if(v==null||v==='')return '—'
+ if(k==='file')return v.name
+ if(numeric.includes(k))return money(v)
+ return refs[k]?nameOf(v)||v:String(v)
+ }
+ return Array.from(new Set([...Object.keys(a),...Object.keys(b)])).filter(k=>!['id','t'].includes(k)&&!same(a[k],b[k])).map(k=>[labels[k]||k,display(k,a[k]),display(k,b[k])].join(' • ').replace(/ • ([^•]*) • /,' • $1 → ')).join('\n')
+}
+function stream(){
+ const trash=page===14
+ return `<div class=line><h1>${tabs[page]}</h1>${btn(actor||'Set my name','identify()','action')}${btn(trash?'Activity':'Recycle bin',trash?'go(13)':'go(14)')}</div>
+ <p>${trash?'Restore deleted records and their attachments.':'Names are self-reported on each device. Undo reverses all changes saved together.'}</p>
+ ${focusId?btn('Show all records','go(13)'):''}
+ <div class="line filters"><input id=q placeholder="Search name or person" oninput="feed()"><input aria-label="Date" type=date id=when onchange="feed()"><select aria-label="Action" id=kind onchange="feed()"><option value="">All actions</option>${['Added','Edited','Deleted','Restored','Undo','Import'].map(s=>'<option>'+s+'</option>').join('')}</select>${btn('Export CSV','exportLog()')}</div><article id=feed></article>`
+}
+function filtered(){
+ const seen=new Set()
+ return entries().filter(({e,c,x})=>{
+ if(page===14){
+ if(c.after||get(x.id)||seen.has(x.id))return false
+ seen.add(x.id)
+ }
+ return (!focusId||x.id===focusId)&&(!$('#kind').value||$('#kind').value===(e.reason||action(c)))&&(!$('#when').value||new Date(e.at).toLocaleDateString('sv-SE')===$('#when').value)&&[x.name,e.actor,types[x.t]].join(' ').toLowerCase().includes($('#q').value.toLowerCase())
+ })
+}
+function feed(){
+ $('#feed').innerHTML=filtered().map(({e,c,x,i,j})=>line(`<small>${esc(e.reason||action(c))} · ${types[x.t]}</small><br><b>${esc(x.name)}</b><span>${esc(e.actor)} · ${new Date(e.at).toLocaleString()}</span><details><summary>View changes</summary><div style="white-space:pre-wrap">${esc(delta(c))}</div></details>`,page===14?btn('Restore',`recover(${i},${j})`,'action'):canUndo(e)?btn('Undo save',`recover(${i})`):'')).join('')||'No matching activity.'
+}
+function exportLog(){
+ const csv=[['Time','Person','Action','Type','Record','Changes'],...filtered().map(({e,c,x})=>[e.at,e.actor,e.reason||action(c),types[x.t],x.name,delta(c)])].map(a=>a.map(v=>'"'+String(v).replace(/^([=+@\-\t\r])/,"'$1").replaceAll('"','""')+'"').join(',')).join('\r\n')
+ const url=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));download(url,'activity.csv');setTimeout(()=>URL.revokeObjectURL(url),30000)
+}
+function recent(){
+ return '<article><div class=line><h2>Recent activity</h2>'+btn('View activity →','go(13)')+'</div>'+ (entries().slice(0,4).map(({e,c,x})=>line(btn(x.name,`showHistory('${x.id}')`),esc((e.reason||action(c))+' · '+e.actor+' · '+new Date(e.at).toLocaleString()))).join('')||'Changes will appear here.')+'</article>'
+}
+
+const cfg=window.settings
+let projectName="Renovation Tracker",token,storage,refreshing
+const files=new Map()
+async function authenticate(credentials){
+ const method=credentials.password?'password':'refresh_token'
+ const res=await fetch(cfg.url+'/auth/v1/token?grant_type='+method,{method:'POST',headers:{apikey:cfg.key,'Content-Type':'application/json'},body:JSON.stringify(credentials)})
+ if(!res.ok)throw Error('Sign in failed. Check your shared password or try again later.')
+ token=await res.json()
+ storage.setItem('renovation-session',token.refresh_token)
+}
+async function api(path,init={}){
+ if(token.expires_at*1000<Date.now()+45000){
+ refreshing??=authenticate({refresh_token:storage.getItem('renovation-session')}).finally(()=>refreshing=null)
+ await refreshing
+ }
+ const r=await fetch(cfg.url+path,{...init,cache:'no-store',headers:{apikey:cfg.key,Authorization:'Bearer '+token.access_token,...init.headers}})
+ if(!r.ok)throw Error('Project access failed ('+r.status+'). Reload to reconnect.')
+ return r
+}
+const table='/rest/v1/renovation?id=eq.1',bucket='/storage/v1/object/renovation/'
+function attachments(p){
+ return [...p.rows,...p.journal.flatMap(e=>e.changes.flatMap(c=>[c.before,c.after]))].filter(x=>x?.file)
+}
+const cloud={
+ async write(next,log){
+ const payload=JSON.parse(JSON.stringify({rows:next,journal:log,projectName}))
+ for(const x of attachments(payload)){
+ const data=x.file.data
+ if(!files.has(data)){
+ const key=crypto.randomUUID()
+ await api(bucket+key,{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:data})
+ files.set(data,key)
+ }
+ x.file.object=files.get(data);delete x.file.data
+ }
+ const r=await api(table+'&revision=eq.'+version+'&select=revision',{method:'PATCH',headers:{'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({revision:version+1,payload})})
+ if(!(await r.json()).length)throw Error('Another device saved first. Reload to see the latest changes.')
+ }
+}
+async function loadCloud(){
+ const [record]=await (await api(table)).json()
+ if(!record)throw Error('Check shared user access in Supabase.')
+ const cache=new Map()
+ for(const x of attachments(record.payload)){
+ const key=x.file.object
+ if(!cache.has(key))cache.set(key,await (await api(bucket+key)).text())
+ x.file.data=cache.get(key);delete x.file.object;files.set(x.file.data,key)
+ }
+ projectName=record.payload.projectName||'Renovation Tracker'
+ $('header strong').textContent='⌂  '+projectName
+ rows=live=record.payload.rows;journal=record.payload.journal;version=record.revision
+ render()
+}
+async function signOut(){
+ try{await api('/auth/v1/logout?scope=local',{method:'POST'})}catch{}
+ for(const s of [sessionStorage,localStorage])s.removeItem('renovation-session')
+ location.reload()
+}
+async function connect(){
+ await loadCloud()
+ $('header').hidden=false
+ $('header div').insertAdjacentHTML('beforeend',btn('Sign out','signOut()',''))
+ let polling=false
+ setInterval(async()=>{
+ if(polling||busy||demo||modal.open||document.hidden)return
+ polling=true
+ try{
+ const [state]=await (await api(table+'&select=revision')).json()
+ if(state.revision!==version&&!busy&&!demo&&!modal.open){
+ if(document.activeElement===document.body)location.reload()
+ else toast('New changes available. Reload to update.')
+ }
+ }catch{toast('Sync paused. Reload to reconnect.')}finally{polling=false}
+ },30000)
+}
+async function login(){
+ $('header').hidden=true
+ main.innerHTML='<article style="max-width:420px;margin:10vh auto"><small>Private renovation tracker</small><h1>Project sign-in</h1><br><form><label>Your name<input name=person required maxlength=60></label><label>Shared password<input type=password name=password autocomplete=current-password required></label><label class=step><input type=checkbox name=remember> Remember this device</label><button class=action>Sign in</button></form><p role=alert></p></article>'
+ const f=$('form'),msg=$('[role=alert]')
+ f.person.value=actor
+ if(!cfg?.url||!cfg.key||!cfg.email){msg.textContent='Configure Supabase before publishing.';f.querySelector('button').disabled=true;return}
+ f.onsubmit=async e=>{
+ e.preventDefault()
+ if(!f.person.value.trim())return
+ f.querySelector('button').disabled=true
+ storage=f.remember.checked?localStorage:sessionStorage
+ try{
+ await authenticate({email:cfg.email,password:f.password.value})
+ actor=f.person.value.trim();localStorage.setItem('projectActor',actor)
+ await connect()
+ }catch(err){msg.textContent=err.message;f.querySelector('button').disabled=false}
+ }
+ storage=sessionStorage.getItem('renovation-session')?sessionStorage:localStorage
+ if(storage.getItem('renovation-session')){
+ f.querySelector('button').disabled=true
+ try{await authenticate({refresh_token:storage.getItem('renovation-session')});await connect()}
+ catch(e){msg.textContent='Sign in again to continue.';f.querySelector('button').disabled=false}
+ }
+}
+login()
+
+</script></html>
