@@ -40,8 +40,101 @@ aside button{display:block;width:100%;text-align:left;padding:12px;overflow-wrap
 .split label{min-width:0}
 button:disabled{opacity:.5;cursor:not-allowed}
 th:nth-child(2),td:nth-child(2){text-align:left}
+body{font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f5f7f6;color:#193d35;font-variant-numeric:tabular-nums}
+header{background:#123e34;padding:15px 4% 0}
+header div,nav,main{max-width:1190px}header strong{margin-right:auto}
+nav{margin-top:10px;gap:26px;padding:0;overflow:visible}
+nav button{font-size:15px;padding:10px 0}
+nav .on{border-color:#ecc388}
+main{width:92%;padding:30px 0}
+h1{font-size:clamp(30px,4vw,40px)}h2{font-size:24px}
+small{font-size:12px;letter-spacing:1px;color:#536f64}
+article,.panel,.inline,.stats{border:1px solid #dae3df;border-radius:13px;background:white;box-shadow:0 2px 4px #0a3d3105}
+article,.inline{padding:20px 24px}
+.panel,.inline{margin:0 0 16px;padding:16px}
+details[open]>summary{margin-bottom:12px}
+summary,.link,a{font-size:14px;font-weight:600;color:#176451;text-decoration:none}
+summary:hover,a:hover{text-decoration:underline}
+button{font-size:15px;font-weight:500}
+.outline,.action{border:1px solid #b4cbc1;border-radius:8px;padding:8px 15px;background:white;color:#185544;white-space:nowrap}
+.action{background:#175846;border-color:#175846;color:white}
+.outline:hover,aside button:hover{background:#e6f1eb;text-decoration:none}
+.action:hover{background:#24745b;text-decoration:none}
+.tools{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.stats{overflow:hidden;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:20px;background:#e2efe9;border-color:#d3e4da}
+.stats>div{margin:20px 0;padding:0 22px;border-right:1px solid #c4dace;overflow-wrap:anywhere}
+.stats>div:last-child{border:none}
+.stats strong{font:clamp(25px,3vw,34px) Georgia;display:block;margin:4px 0}
+.stats span,.offer span,.pick span,.row span{display:block;font-size:14px;color:#50695f}
+.stats span:first-child{font-weight:600;color:#254b40}
+.rooms{grid-template-columns:205px minmax(0,1fr);gap:28px}
+aside{padding-right:16px;border-right:1px solid #d9e3df}
+aside small{display:block;margin:0 10px 12px}
+aside button{display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:8px;padding:10px 12px;margin:0 0 2px}
+aside .current{background:#dcece4;font-weight:600}
+aside span,.count{font:14px Arial;color:#4e7062}
+.count{vertical-align:middle;background:#edf2ef;padding:3px 8px;border-radius:14px}
+.workspace{min-width:0}
+.workspace p,.muted,.group p{font-size:14px}
+.filters select{max-width:215px}
+select{appearance:none;padding-right:32px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23254b40' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center}
+input,textarea{background:white}
+.group{padding:16px 22px 4px}
+.group>.line{margin-bottom:12px}
+.group h2{margin:2px 0}
+.offer{display:grid;grid-template-columns:minmax(0,1fr) auto 112px;align-items:start;gap:16px;border-top:1px solid #e4ebe7;padding:15px 22px;margin:0 -22px}
+.offer.selected,.pick{background:#f0f8f3}
+.offer:last-child{border-radius:0 0 12px 12px}
+.offer>div:last-child{text-align:right}
+.offer details{margin:0}.offer details[open]{width:100%}
+.offer .tools{margin-top:4px}
+.offer p{margin:6px 0;white-space:pre-wrap}
+.title{display:block;text-align:left;font-size:16px;font-weight:600;min-height:24px;overflow-wrap:anywhere}
+.price{text-align:right;padding-top:2px}
+.price b{font-size:18px}
+.pick,.savebox{padding:14px;border-radius:9px;margin-bottom:10px}
+.pick details{margin:0}
+.pick details[open]{flex-basis:100%}
+.savebox{background:#164f40;margin-top:16px;color:white}
+.savebox summary,.savebox p{color:white;font-size:16px}
+.savebox .action{background:#fff;color:#164f40}
+.row .bar{margin:8px 0 0;height:6px}
+.row.line>div:first-child{flex:1;min-width:140px}
+.inline .line:last-child{margin-top:14px}
+dialog:has(form){margin:0 0 0 auto;max-height:100dvh;height:100dvh;border-radius:0;padding:20px 24px}
+dialog form>.line:last-child{position:sticky;bottom:-21px;background:white;border-top:1px solid #dae3df;padding:12px 0}
+dialog form details{margin:12px 0}
+dialog::backdrop{background:#102e294d}
+#modified{font-size:13px}
+#more{padding:8px 0 16px;margin-top:0;gap:16px}
+#more:empty{display:none}
+#more button{padding:2px 0;font-size:14px}
+#notice{pointer-events:none}
+@media(max-width:850px){
+.rooms{display:block}aside{padding:0;border:0}aside small{display:none}aside button{width:auto;white-space:nowrap}
+nav{gap:8px 18px}nav button{font-size:14px}
+.stats>div{padding:0 12px}
+}
+@media(max-width:640px){
+.grid{display:block}
+main{padding-top:18px}
+header strong{font-size:19px}
+header div{gap:8px}header button{font-size:13px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0 9px}nav button{padding:6px 0}
+.stats{grid-template-columns:1fr 1fr}
+.stats>div{margin:10px 0}.stats>div:nth-child(2){border:0}
+.stats>div:last-child{grid-column:1/-1;border-top:1px solid #c4dace;padding-top:9px;margin-top:0;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.stats strong{font-size:23px}.stats span{font-size:13px}
+.offer{grid-template-columns:1fr auto;gap:8px;padding:14px 16px;margin:0 -16px}
+.offer>div:first-child{grid-column:1/-1}
+.price{text-align:left}
+article,.group{padding:15px 16px}.group{padding-bottom:2px}
+.filters{gap:6px}.filters>*{margin:0;font-size:14px}.filters select{max-width:none}
+.workspace .filters{margin-bottom:12px}
+.tools{gap:9px}
+}
 </style>
-<header><div><strong>⌂ &nbsp; Renovation Tracker</strong><button id=mode onclick="toggleDemo()"></button></div><nav></nav></header>
+<header><div><strong>⌂ &nbsp; Renovation Tracker</strong><button id=mode onclick="toggleDemo()"></button></div><nav></nav><nav id=more></nav></header>
 <main>Opening local storage…</main><dialog></dialog><div id=notice role=status></div>
 <template id=house><svg viewBox="0 0 400 174" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 161H400M36 161V88H17L94 20H278L367 89H344V161M36 88L96 35L158 88V161M94 20L172 89H367M177 161V106H324V161M177 119H324M177 133H324M177 147H324M61 160V104H96V160M113 106H143V138H113ZM128 106V138M113 122H143M83 68H106V87H83ZM258 20V4H277V20M46 94H151M156 58H322M172 81H354M145 47H308M130 35H292M165 70H337"/></svg></template>
 <script src="config.js"></script><script>
@@ -124,9 +217,9 @@ function toggleDemo(){
  {id:'q',t:12,name:'Brushed brass pulls',selection:'Ordered',quantity:16,price:1250,room:'e',date:today(),sku:'128 mm'},
  {id:'j',t:3,item:'Cabinets',labor:0,name:'Cabinets · Oak Workshop',room:'e',category:'a',amount:1280000,extras:200000,scope:'Installation excluded',approval:'Review'},
  {id:'k',t:3,item:'Cabinets',labor:200000,name:'Cabinets · Mill House',room:'e',category:'a',amount:1360000,extras:0,scope:'Installation included',approval:'Review'}
- ]:live;go(0)
+ ]:live;go(snapshots().length?2:8)
 }
-function go(n){focusId="";page=n;roomFilter=day='';month=today().slice(0,7);filter=query='';render();scrollTo(0,0)}
+function go(n){if(n===3)n=8;more=false;roomId='';focusId="";page=n;roomFilter=day='';month=today().slice(0,7);filter=query='';render();scrollTo(0,0)}
 const btn=(label,action,cls='link')=>`<button type=button class="${cls}" onclick="${action}">${esc(label)}</button>`
 const add=t=>btn('+ '+types[t],`edit(${t})`,'action')
 const line=(a,b)=>`<div class="row line"><div>${a}</div>${b}</div>`
@@ -135,11 +228,11 @@ const value=(k,n)=>`<b class="${k==='left'&&n<0?'bad':''}">${money(n)}</b>`
 function overview(){
  const c=costs(rows),total=Math.max(1,c.forecast,c.budget)
  const tasks=list(5).filter(x=>x.status!=='Done').sort(byDate), invoices=list(2).filter(x=>!paid(x)).sort(byDate), bids=list(3).filter(x=>x.approval==='Review')
- const attention=[...tasks,...invoices].sort(byDate).concat(bids)
- return `<article class=hero>${$('#house').innerHTML}<label>${demo?'Sample project':'Renovation overview'}</label><h1>${esc(projectName)}</h1>${btn('Room budgets →','go(8)','action')} &nbsp; ${add(2)} &nbsp; ${add(5)}</article>
- <div class=grid><article><div class=line><h2>Cost forecast</h2>${btn('Budget →','go(1)')}</div><div class=amount>${money(c.forecast)}</div><p>of ${money(c.budget)} allocated</p><div class=bar>${[c.settled,c.unpaid,c.remaining].map(v=>`<i style="width:${100*v/total}%"></i>`).join('')}</div>${['settled','unpaid','remaining','left'].map(k=>line(metrics[k],value(k,c[k]))).join('')}</article>
+ const attention=[...tasks,...invoices].sort(byDate)
+ return `<article class=hero>${$('#house').innerHTML}<label>${demo?'Sample project':'Renovation overview'}</label><h1>${esc(projectName)}</h1>${btn('Design & quotes','go(8)','action')} &nbsp; ${add(2)} &nbsp; ${add(5)}</article>
+ <div class=grid><article><div class=line><h2>Cost forecast</h2>${btn('Budget','go(1)')}</div><div class=amount>${money(c.forecast)}</div><p>of ${money(c.budget)} allocated</p><div class=bar>${[c.settled,c.unpaid,c.remaining].map(v=>`<i style="width:${100*v/total}%"></i>`).join('')}</div>${['settled','unpaid','remaining','left'].map(k=>line(metrics[k],value(k,c[k]))).join('')}</article>
  <article><h2>${rows.length?'Needs your attention':'Start your renovation'}</h2>${!rows.length?[[1,'Set a project budget by category'],[7,'Add your first contractor'],[3,'Save a quote and attach its PDF'],[6,'Upload a property document']].map(([t,s])=>line(btn(s,'edit('+t+')'),'↗')).join(''):attention.slice(0,5).map(x=>card(x,true)).join('')||'All caught up.'}</article></div>
- <article class=line>${[[5,tasks.length+' open tasks'],[2,money(sum(invoices,x=>x.amount))+' due'],[3,bids.length+' bids to review'],[6,rows.filter(x=>x.file).length+' files']].map(([i,s])=>btn(s+' →','go('+i+')')).join('')}</article>`
+ <article class=line>${[[5,tasks.length+' open tasks'],[2,money(sum(invoices,x=>x.amount))+' due'],[3,decisions().filter(g=>g.open).length+' decisions left'],[6,rows.filter(x=>x.file).length+' files']].map(([i,s])=>btn(s,'go('+i+')')).join('')}</article>`
 }
 const byDate=(a,b)=>(a.date||'z').localeCompare(b.date||'z')
 const allocated=a=>a.materials+a.labor
@@ -190,7 +283,7 @@ function roomBudget(r){
 }
 function roomAllocations(r,b){
  const manual=r.matBudget!=null||r.workBudget!=null
- return `<article><div class=line><h2>Budget by category</h2>${btn('Budget →','go(1)')}</div>
+ return `<article><div class=line><h2>Budget by category</h2>${btn('Budget','go(1)')}</div>
  ${b.items.map(a=>line(btn(a.category.name,"edit(1,'"+a.category.id+"')")+
  '<span>'+money(a.materials)+' materials · '+money(a.labor)+' labor</span>','<b>'+money(allocated(a))+'</b>')).join('')||
  '<p>Open a budget category to allocate materials and labor to this room.</p>'}
@@ -207,14 +300,14 @@ function budgetTable(){
 }
 function card(x,compact=false){
  const y=linked(x), overdue=x.date&&x.date<today()&&(x.t===5&&x.status!=='Done'||x.payment==='Unpaid')
- const details=[x.item,nameOf(y.vendor),nameOf(y.room),nameOf(y.category)!==nameOf(y.room)?nameOf(y.category):'',nameOf(x.contract),x.t===5?'':x.owner,x.trade,x.phone,x.email,x.kind,x.priority,x.date].filter(Boolean)
+ const details=[x.dueDate?'Originally due '+x.dueDate:'',x.item,nameOf(y.vendor),nameOf(y.room),nameOf(y.category)!==nameOf(y.room)?nameOf(y.category):'',nameOf(x.contract),x.t===5?'':x.owner,x.trade,x.phone,x.email,x.kind,x.priority,x.date].filter(Boolean)
  const status=x.payment||x.approval||x.status
  let related=''
  if(!compact&&[7,8,3,1].includes(x.t)){
  const a=rows.filter(z=>z!==x&&(x.t===3?z.contract===x.id:linked(z)[{7:'vendor',8:'room',1:'category'}[x.t]]===x.id))
  if(a.length)related=`<details><summary>${a.length} linked records · ${money(costs(a).settled)} paid</summary>${a.map(z=>card(z,true)).join('')}</details>`
  }
- return `<div class=row><div class=line>${btn(x.name,`edit(${x.t},'${x.id}')`)} ${x.amount!=null?'<b>'+money(x.amount)+'</b>':''}</div>
+ return `<div class=row><div class=line>${btn(x.name,`edit(${x.t},'${x.id}')`)} ${x.awaiting?'Awaiting price':x.amount!=null?'<b>'+money(x.amount)+'</b>':''}</div>
  ${x.t===5?`<div class="assignee${x.owner?'':' vacant'}"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="6" r="3.5"/><path d="M3 18v-2a7 5 0 0 1 14 0v2"/></svg><div>Assignee <b>${esc(x.owner||'Unassigned')}</b></div></div>`:''}
  <span>${esc(details.join(' · '))}</span>${x.scope?'<p>'+esc(x.scope)+'</p>':''}
  ${x.extras?'<p>With extras '+money(x.amount+x.extras)+'</p>':''}
@@ -252,10 +345,10 @@ function roomCosts(records){
  charge(x)
  const changes=records.filter(y=>y.contract===x.id&&accepted(y))
  changes.forEach(y=>charge(y))
- const billed=sum(records.filter(y=>y.contract===x.id),y=>y.amount)
+ const billed=sum(records.filter(y=>y.t===2&&y.contract===x.id),y=>y.amount)
  totals.unknown+=Math.max(0,billed-x.amount-sum(changes,y=>y.amount))
  }else if(!x.contract&&(x.t===2||x.t===4&&accepted(x)))charge(x)
- else if(x.t===3&&x.approval==='Review'&&x.pick){
+ else if(x.t===3&&x.approval==='Review'&&!x.awaiting&&x.pick){
  charge(x)
  totals.extras+=x.extras||0
  }
@@ -265,79 +358,203 @@ function roomCosts(records){
 }
 const roomLimit=r=>roomBudget(r).total
 const balance=n=>'<b class="'+(n<0?'bad':'')+'">'+money(Math.abs(n))+(n<0?' over':' left')+'</b>'
-function chooseRoom(id){roomId=id;go(8)}
+function chooseRoom(id){roomId=id;more=false;page=8;query=filter=roomFilter='';render();scrollTo(0,0)}
 function pickOption(id){
  const x=get(id)
- save(rows.map(y=>y.t===3&&y.room===x.room&&groupKey(y)===groupKey(x)?{...y,pick:y===x&&!x.pick}:y))
+ if(!x||x.awaiting||x.approval!=='Review'||decisions().some(g=>g.options.includes(x)&&g.fixed))return
+ save(rows.map(y=>y.t===3&&(y.room||'')===(x.room||'')&&groupKey(y)===groupKey(x)?{...y,pick:y===x&&!x.pick}:y))
 }
 function estimateProduct(id){
  const x=get(id)
- edit(3,'','',{name:x.name,amount:Math.round(x.quantity*x.price),labor:0,url:x.url,vendor:x.vendor,scope:x.sku})
+ edit(3,'','',{room:x.room,name:x.name,amount:Math.round(x.quantity*x.price),labor:0,url:x.url,vendor:x.vendor,scope:x.sku})
 }
-function roomView(){
- const rooms=list(8),r=rooms.find(x=>x.id===roomId)||rooms[0]
- const heading='<div class=line><h1>Rooms</h1>'+add(8)+'</div>'
- if(!r)return heading+'<article class=hero><h2>Plan your first room</h2><p>Add a room and set materials and labor budgets. Then compare options for each item, like a fridge or cabinets.</p>'+btn('Add a room','edit(8)','action')+'</article>'
- roomId=r.id
- const records=roomRecords(r.id),plan=roomCosts(records),actual=costs(records),targets=roomBudget(r),limit=targets.total
- const groups=new Map()
- for(const x of records.filter(x=>x.t===3)){
- const key=groupKey(x)
- if(!groups.has(key))groups.set(key,[])
- groups.get(key).push(x)
+const chosen=x=>x.approval==='Review'&&!x.awaiting&&x.pick
+const price=x=>x.amount+(accepted(x)?0:x.extras||0)
+function decisions(){
+ const grouped=new Map()
+ for(const x of list(3)){
+  const key=JSON.stringify([x.room||'',groupKey(x)])
+  if(!grouped.has(key))grouped.set(key,[])
+  grouped.get(key).push(x)
  }
- function meter(label,n,max){
- return '<div><div class=line><strong>'+label+'</strong>'+balance(max-n)+'</div><div class=bar><i style="width:'+Math.min(100,100*n/Math.max(max,1))+'%;background:'+(n>max?'#ae5234':'#237362')+'"></i></div>'+money(n)+' of '+money(max)+'</div>'
+ return [...grouped.values()].map(options=>{
+  const fixed=options.find(accepted),selection=fixed||options.find(chosen)
+  return {options,selection,fixed,first:options[0],open:!selection&&options.some(x=>x.approval==='Review')}
+ })
+}
+const stats=items=>'<div class=stats>'+items.map(([label,v,hint])=>'<div><span>'+label+'</span><strong>'+v+'</strong><span>'+hint+'</span></div>').join('')+'</div>'
+const decide=(x)=>btn(chosen(x)?'✓ Selected':'Select',"pickOption('"+x.id+"')",chosen(x)?'action':'outline')
+function offer(x,g){
+ const title=btn(x.name,"edit(3,'"+x.id+"')",'title')
+ const ref=/^https?:\/\//i.test(x.url)?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">Product</a>':''
+ const details=[nameOf(x.vendor),x.date?(x.date<today()?'Expired ':'Expires ')+x.date:'',nameOf(x.category)].filter(Boolean)
+ const split=x.awaiting?'':x.labor==null?'':money(x.amount-x.labor)+' materials · '+money(x.labor)+' labor'
+ return `<div class="offer ${g.selection===x?'selected':''}"><div>${title}
+ <span>${esc(details.join(' · '))}</span>
+ <div class=tools>${ref}${x.file?btn('Attachment',"view('"+x.id+"')"):''}
+ <details><summary>Details</summary>${[split,x.scope,x.notes].filter(Boolean).map(s=>'<p>'+esc(s)+'</p>').join('')||'<p>No notes yet.</p>'}${btn('Edit quote',"edit(3,'"+x.id+"')")}</details></div></div>
+ <div class=price><b>${x.awaiting?'Awaiting price':money(price(x))}</b><span>${x.extras&&!accepted(x)?money(x.extras)+' extras included':''}</span>
+ ${!x.awaiting&&g.selection&&g.selection!==x?'<span>'+money(Math.abs(price(x)-price(g.selection)))+(price(x)>price(g.selection)?' more':price(x)<price(g.selection)?' less':' difference')+'</span>':''}</div>
+ <div>${accepted(x)?btn('Accepted','go(2)','pill'):x.approval==='Rejected'?'Rejected':x.awaiting?btn('Add price',"edit(3,'"+x.id+"')",'outline'):g.fixed?'Alternative':decide(x)}</div></div>`
+}
+function groupView(g){
+ const x=g.first
+ return `<article class=group><div class=line><div><small>${esc(nameOf(x.room)||'Project-wide')}</small><h2>${esc(x.item||x.name)} <span class=count>${g.options.length}</span></h2></div>
+ ${btn('+ Option',"quick('"+x.id+"')")}</div><div id="quick-${x.id}"></div>
+ ${g.options.slice().sort((a,b)=>Number(!!a.awaiting)-Number(!!b.awaiting)||price(a)-price(b)).map(y=>offer(y,g)).join('')}</article>`
+}
+function quick(id=''){
+ const src=get(id),r=src?.room??roomId
+ document.querySelector('#inline')?.remove()
+ const slot=$('#quick-'+id)
+ slot.innerHTML=`<form id=inline class=inline><div class=line><h2>${src?'Add option':'New quote'}</h2>${btn('Cancel',"$('#inline').remove()")}</div>
+ <div class=split>${field('room',{room:r})}${field('item',{item:src?.item||src?.name})}
+ <label>Model or contractor<input name=name required></label><label>Quoted price ($)<input name=amount type=number min=0 step=.01 max=999999999 placeholder="Awaiting price"></label></div>
+ <details><summary>Contractor, category, link &amp; scope</summary>${field('vendor',{})}${field('category',{category:src?.category})}${field('url',{})}${field('scope',{})}</details>
+ <div class=line>${btn('Full quote form','expandQuote()')}<button class=action>Save quote</button></div></form>`
+ const form=$('#inline')
+ if(src&&!src.room)form.elements.room.value=''
+ form.elements.namedItem('item').required=true
+ form.querySelector(src?'[name=name]':'[name=item]').focus()
+ form.scrollIntoView({block:'nearest'})
+ form.onsubmit=e=>{
+  e.preventDefault()
+  const x=quickData()
+  if(!x.name||!x.item)return toast('Enter an item and a model or contractor.')
+  const updated=rows.map(y=>y===src&&!y.item&&x.room===(y.room||'')&&x.item===y.name?{...y,item:x.item}:y)
+  roomId=x.room;query=filter=''
+  save([{...x,awaiting:x.amount==='',amount:x.amount||0,id:crypto.randomUUID(),t:3,approval:'Review',pick:false,extras:0},...updated])
  }
- function comparison(group){
- const first=group[0],fixed=group.some(accepted),selected=group.find(x=>x.pick)
- const base=plan.total-(selected?selected.amount+(selected.extras||0):0)
- return `<article><div class=line><h2>${esc(first.item||first.name)}</h2>${btn('+ Option',"edit(3,'','',{source:'"+first.id+"'})")}</div>${group.map(x=>{
- const price=x.amount+(accepted(x)?0:x.extras||0),canPick=!fixed&&x.approval==='Review'
- const split=x.labor==null?'Cost type unset':money(x.amount-x.labor)+' materials · '+money(x.labor)+' labor'
- return `<div class="quote row ${x.pick?'chosen':''}"><div>${btn(x.name,"edit(3,'"+x.id+"')")}<span>${esc([nameOf(x.vendor),x.scope,x.notes].filter(Boolean).join(' · '))}</span>${/^https?:\/\//i.test(x.url)?'<a target="_blank" rel="noopener noreferrer" href="'+esc(x.url)+'">Product ↗</a> ':''}${x.file?btn('View attachment',"view('"+x.id+"')"):''}</div>
- <div><b>${money(price)}</b><span>${split}${x.extras&&!accepted(x)?' · '+money(x.extras)+' extras':''}</span></div>
- <div>${canPick?money(base+price)+' room total<span>'+balance(limit-base-price)+'</span>':esc(x.approval)}</div>
- ${canPick?btn(x.pick?'✓ In plan':'Try option',"pickOption('"+x.id+"')",x.pick?'action':'pill'):accepted(x)?btn('+ Payment',"edit(2,'','"+x.id+"')"):''}</div>`
- }).join('')}</article>`
+}
+function quickData(){
+ const x=Object.fromEntries(new FormData($('#inline')))
+ for(const k in x)x[k]=x[k].trim()
+ x.amount=x.amount===''?'':Math.round(Number(x.amount)*100)
+ return x
+}
+function expandQuote(){
+ const f=$('#inline')
+ edit(3,'','',{source:f.parentElement.id.slice(6),...quickData()})
+}
+function refreshGroups(){
+ const groups=decisions().filter(g=>(!roomId||g.first.room===roomId)&&(!filter||filter==='waiting'&&g.options.some(x=>x.awaiting&&x.approval==='Review')||filter==='open'&&g.open||filter==='chosen'&&g.selection||filter==='accepted'&&g.fixed)&&g.options.some(x=>[x.item,x.name,x.scope,x.notes,nameOf(x.vendor),nameOf(x.room)].join(' ').toLowerCase().includes(query.toLowerCase())))
+ $('#groups').innerHTML=groups.map(groupView).join('')||'<article>'+(query||filter?'No matching quotes.':'No quotes here yet. Add a quote to start comparing.')+'</article>'
+}
+function design(){
+ const rooms=list(8),r=get(roomId),scope=r?roomRecords(roomId):rows
+ const groups=decisions().filter(g=>!r||g.first.room===roomId)
+ const plan=roomCosts(scope),b=r&&roomBudget(r),n=groups.filter(g=>g.open).length
+ const roomButton=x=>{
+ const id=x?.id||'',count=decisions().filter(g=>!id||g.first.room===id).length
+ return '<button class="'+(roomId===id?'current':'')+'" onclick="chooseRoom(\''+id+'\')">'+esc(x?.name||'All rooms')+'<span>'+(count||'')+'</span></button>'
  }
- const other=records.filter(x=>x.t!==3&&x.t!==12),products=records.filter(x=>x.t===12)
- return heading+`<div class=rooms><aside>${rooms.map(x=>btn(x.name+' · '+money(roomLimit(x)),"chooseRoom('"+x.id+"')",x===r?'action':'')).join('')}</aside>
- <div style="min-width:0"><article class=roomSummary><div class=line><h2>${esc(r.name)}</h2>${btn('Edit room & budget',"edit(8,'"+r.id+"')")}</div>
- <div class=line><div><small>Room plan</small><div class=amount>${money(plan.total)}</div>of ${money(limit)} budgeted</div>${balance(limit-plan.total)}</div>
- <div class="grid meters">${meter('Materials',plan.materials,targets.matTarget)}${meter('Labor',plan.labor,targets.laborTarget)}</div>
- ${plan.unknown?line('Unclassified costs, including any invoice overages',money(plan.unknown)):''}${plan.extras?line('Comparison extras',money(plan.extras)):''}
- <div class="line row"><div>Paid <b>${money(actual.settled)}</b></div><div>Committed, unpaid <b>${money(actual.unpaid)}</b></div><div>Options <b>${money(plan.total-actual.forecast)}</b></div></div>
- ${r.notes?'<p>'+esc(r.notes)+'</p>':''}</article>
- ${roomAllocations(r,targets)}
- <div class=line><h2>Estimates & options</h2>${btn('+ Estimate','edit(3)','action')}</div>
- <p>Try one quote per item to see its effect on the room. Your choice is saved for everyone. Accepting a quote locks that item into the plan. Only accepted quotes affect project commitments.</p>
- ${[...groups.values()].map(comparison).join('')||'<article>Add your first estimate and give it an item name, like Fridge. Use + Option for another model.</article>'}
- <article><div class=line><h2>Materials & finishes</h2>${add(12)}</div>
- <p>Product prices are for reference. Use an estimate to compare options in the room plan.</p>
- ${products.map(x=>line(btn(x.name,"edit(12,'"+x.id+"')")+' · '+esc(x.selection)+' · '+money(Math.round(x.quantity*x.price)),x.expense?'Linked expense':btn('Use as estimate',"estimateProduct('"+x.id+"')"))).join('')}</article>
- <article><div class=line><h2>Room records</h2>${add(2)} ${add(4)}</div>${other.map(x=>card(x)).join('')||'No other records yet.'}</article>
+ return `<div class=line><h1>Design &amp; quotes</h1><div class=tools>${btn('Review budget','go(1)','outline')}${btn('+ Quote','quick()','action')}</div></div>
+ <div class=rooms><aside><small>Rooms</small>${[null,...rooms].map(roomButton).join('')}${btn('+ Room','edit(8)')}</aside>
+ <div class=workspace><div id=quick-></div>
+ ${stats([['Current plan',money(plan.total),'Selections and commitments'],['Decisions left',n,groups.length+' items in scope'],r?['Room target',b.total?money(b.total):'Unset',b.total?balance(b.total-plan.total):'Set in room details']:['Selected quotes',money(sum(list(3).filter(chosen),price)),'Pending acceptance']])}
+ ${r?'<details class=panel><summary>'+esc(r.name)+' · Room details &amp; allocations</summary>'+btn('Edit room & budget',"edit(8,'"+r.id+"')")+'<p>'+esc(r.notes)+'</p>'+line('Materials',money(plan.materials)+' of '+money(b.matTarget))+line('Labor',money(plan.labor)+' of '+money(b.labor))+line('Unclassified & extras',money(plan.unknown+plan.extras))+roomAllocations(r,b)+'</details>':''}
+ <div class="line filters"><input type=search aria-label="Search quotes" placeholder="Search quotes" value="${esc(query)}" oninput="query=this.value;refreshGroups()"><select aria-label="Decision status" onchange="filter=this.value;refreshGroups()">${[['','All decisions'],['open','Needs a choice'],['waiting','Awaiting price'],['chosen','Selected or accepted'],['accepted','Accepted']].map(([k,s])=>'<option value="'+k+'" '+(filter===k?'selected':'')+'>'+s+'</option>').join('')}</select></div>
+ <p>Select one option per item to price the plan. Accept it in Budget when you’re ready to commit.</p>
+ <div id=groups></div>
+ ${r?'<details class=panel><summary>Materials, tasks &amp; records</summary>'+[12,5,2,4].map(add).join(' ')+scope.filter(x=>x.t!==3).map(x=>card(x)).join('')+'</details>':''}
  </div></div>`
 }
+function budgetLines(){
+ return [...list(1),null].map(cat=>{
+  const records=rows.filter(y=>[2,3,4].includes(y.t)&&(get(linked(y).category)?.id===cat?.id))
+  const picks=records.filter(chosen),actual=costs(records)
+  const projected=actual.forecast+Math.max(cat?.remaining||0,sum(picks,price))
+  return {id:cat?.id||'',name:cat?.name||'Uncategorized',amount:cat?.budget||projected,projected,picks,actual,cat}
+ }).filter(l=>l.cat||l.projected||l.picks.length)
+}
+const snapshots=()=>list(15).sort((a,b)=>b.at.localeCompare(a.at))
+function freezeBudget(){
+ const lines=budgetLines().map(l=>({id:l.id,name:l.name,amount:l.amount,projected:l.projected,choices:l.picks.map(x=>({name:x.name,amount:price(x)}))}))
+ const at=new Date().toISOString()
+ save([{t:15,id:crypto.randomUUID(),at,name:'Budget · '+new Date(at).toLocaleString(),lines,amount:sum(lines,l=>l.amount)},...rows],'Budget saved')
+}
+function projection(){
+ const lines=budgetLines(),baseline=snapshots()[0],amount=baseline?.amount??sum(lines,l=>l.amount)
+ const forecast=sum(lines,l=>l.projected)
+ return {lines,baseline,amount,forecast}
+}
+function budgetView(){
+ const {lines,baseline,amount,forecast}=projection()
+ const open=decisions().filter(g=>g.open),picks=list(3).filter(chosen)
+ return `<div class=line><h1>Budget</h1>${btn('+ Category','edit(1)','action')}</div>
+ ${stats([['Draft budget',money(sum(lines,l=>l.amount)),baseline?'Editable targets':'No saved budget yet'],['Projected cost',money(forecast),'Including selected quotes'],[baseline?'Saved budget':'Draft balance',baseline?money(amount):balance(amount-forecast),baseline?balance(amount-forecast):'After projected costs']])}
+ <article><div class=line><h2>Budget by category</h2>${btn('Compare quotes','go(8)')}</div>
+ <p>Set a target per category. Where there’s no target, the draft uses projected cost. Room targets are for reference only.</p>
+ ${lines.map(l=>`<div class="line row"><div>${l.cat?btn(l.name,"edit(1,'"+l.id+"')",'title'):l.name}<span>${money(l.actual.forecast)} committed · ${money(l.cat?.remaining||0)} still to book</span></div><div class=price>${money(l.projected)} projected <b> / ${money(l.amount)}</b><span>${balance(l.amount-l.projected)}</span></div></div>
+ ${l.picks.map(x=>`<div class="line pick"><div>${btn(x.name,"edit(3,'"+x.id+"')",'title')}<span>${esc(nameOf(x.room))} · ${money(price(x))}${x.extras?' including '+money(x.extras)+' uncommitted extras':''}</span></div>
+ <details><summary>Accept quote</summary><form onsubmit="acceptQuote(event,'${x.id}')"><p>Commit ${money(x.amount)} to ${esc(x.name)}. Extras stay outside the contract.</p>
+ ${l.cat?.remaining?'<label>Release from still to book ($)<input name=release type=number min=0 max="'+l.cat.remaining/100+'" step=.01 required value="'+Math.min(l.cat.remaining,x.amount)/100+'"></label>':''}
+ <button class=action>Confirm acceptance</button></form></details></div>`).join('')}`).join('')||'<p>Select a quote or set a category target to start.</p>'}
+ <p class=muted>Projected cost adds paid and outstanding commitments to the larger of selected quotes or work still to book in each category. Include any additional unquoted work in that allowance.</p>
+ ${open.length?'<details><summary>'+open.length+' undecided items excluded</summary>'+open.map(g=>line(esc(g.first.item||g.first.name),btn(nameOf(g.first.room)||'Compare',"chooseRoom('"+(g.first.room||'')+"')"))).join('')+'</details>':''}
+ ${sum(lines,l=>l.amount)?`<details class=savebox><summary>${baseline?'Save revised budget':'Finalize budget'}</summary><p>Use ${money(sum(lines,l=>l.amount))} to track costs. This keeps previous versions and leaves ${picks.length} selected quotes uncommitted. ${open.length} undecided items have no quote cost included.</p>${btn('Save budget','freezeBudget()','action')}</details>`:''}</article>
+ ${snapshots().map(s=>'<details class=panel><summary>'+esc(s.name)+' · '+money(s.amount)+'</summary>'+s.lines.map(l=>line(esc(l.name),money(l.amount))+l.choices.map(c=>line(esc(c.name),money(c.amount))).join('')).join('')+'</details>').join('')}
+ <details class=panel><summary>Room allocations &amp; commitments</summary>${budgetTable()}</details>`
+}
+function acceptQuote(e,id){
+ e.preventDefault()
+ const x=get(id),release=Math.round(Number(new FormData(e.target).get('release'))*100)
+ if(!chosen(x)||decisions().some(g=>g.options.includes(x)&&g.fixed))return toast('Review this selection first.')
+ save(rows.map(y=>y===x?{...x,approval:'Accepted',pick:false}:release&&y.id===x.category?{...y,remaining:y.remaining-release}:y),'Accepted quote')
+}
+function markPaid(id){
+ save(rows.map(x=>x.id===id?{...x,payment:'Paid',dueDate:x.date,date:today()}:x),'Invoice paid')
+}
+function costView(){
+ const {lines,baseline,amount,forecast}=projection(),c=costs(rows)
+ const due=list(2).filter(x=>!paid(x)).sort(byDate)
+ return `<div class=line><h1>Costs</h1><div class=tools>${btn('Change orders','go(4)','outline')}${btn('+ Expense','edit(2)','action')}</div></div>
+ ${stats([['Paid',money(c.settled),money(c.unpaid)+' committed, unpaid'],['Projected cost',money(forecast),'Including planned work'],[baseline?'Saved budget':'Draft budget',money(amount),balance(amount-forecast)]])}
+ <article><div class=line><h2>Budget comparison</h2>${btn(baseline?'Budget history':'Finalize budget','go(1)')}</div>
+ ${!baseline?'<p>Using the draft until you save a budget.</p>':''}
+ ${[...lines,...(baseline?.lines||[]).filter(y=>!lines.some(l=>l.id===y.id)).map(l=>({...l,projected:0,actual:costs([])}))].map(l=>{
+ const target=baseline?baseline.lines.find(y=>y.id===l.id)?.amount||0:l.amount
+ const max=Math.max(target,l.projected,1)
+ return line('<b>'+esc(l.name)+'</b><span>'+money(l.actual.settled)+' paid · '+money(l.projected)+' projected of '+money(target)+'</span><div class=bar><i style="width:'+100*l.actual.settled/max+'%"></i><i style="width:'+100*(l.projected-l.actual.settled)/max+'%"></i></div>',balance(target-l.projected))
+ }).join('')}</article>
+ <div class=grid><article><h2>Invoices due · ${money(sum(due,x=>x.amount))}</h2>${due.map(x=>line(btn(x.name,"edit(2,'"+x.id+"')",'title')+'<span>'+money(x.amount)+' · '+esc(x.date||'No due date')+'</span>',btn('Mark paid',"markPaid('"+x.id+"')",'outline'))).join('')||'No unpaid invoices.'}</article>
+ <article><h2>Accepted quotes</h2>${list(3).filter(accepted).map(x=>{
+ const a=costs([x,...rows.filter(y=>y.contract===x.id)])
+ return line(btn(x.name,"edit(3,'"+x.id+"')",'title')+'<span>'+money(a.settled)+' paid · '+money(a.unpaid)+' outstanding</span>',btn('+ Payment',"edit(2,'','"+x.id+"')",'outline')+btn('+ Change',"edit(4,'','"+x.id+"')"))
+ }).join('')||'Accepted quotes will appear here.'}</article></div>
+ <h2>Expense ledger</h2>`
+}
+
+let more=false
+const primary=[8,1,2,5,10],secondary=[0,12,6,11,7,4,13,14,9]
+function moreNav(){
+ $('#more').innerHTML=more?secondary.map(i=>btn(tabs[i],'go('+i+')',page===i?'on':'')).join('')+btn(demo?'Exit sample':'Try sample','toggleDemo()'):''
+}
 function render(){
- $('#mode').textContent=demo?'Sample data · Return to my project':'Shared project · Explore sample'
- $('nav').innerHTML=[0,8,5,10,11,12,1,2,3,4,6,7,13,14,9].map(i=>btn(tabs[i],'go('+i+')',page===i?'on':'')).join('')
- $('nav .on').scrollIntoView({block:'nearest',inline:'nearest'})
+
+ $('#mode').hidden=!demo
+ $('#mode').textContent='Sample · Exit'
+ $('nav').innerHTML=primary.map(i=>btn(tabs[i],'go('+i+')',page===i?'on':'')).join('')+btn('More','more=!more;moreNav()',secondary.includes(page)?'on':'')
+ moreNav()
  const statuses=options[({2:'payment',3:'approval',4:'approval',5:'status',11:'stage',12:'selection'})[page]]
- main.innerHTML=(page===0?overview()+recent():page===8?roomView():page>=13?stream():page===9?backupPage():`<div class=line><h1>${tabs[page]}</h1>${page===5?btn(board?'List view':'Board view','board=!board;render()'):''}${add(page)}</div>
- ${page===1?budgetTable():''}${page===3?'<p>Search by scope or room to compare bids. Only accepted quotes count toward commitments.</p>':''}
+ main.innerHTML=(page===0?overview()+recent():page===8?design():page===1?budgetView():page>=13?stream():page===9?backupPage():`${page===2?costView():`<div class=line><h1>${tabs[page]}</h1>${page===5?btn(board?'List view':'Board view','board=!board;render()'):''}${add(page)}</div>`}
  ${page===10?'<p>Pick a day to add events. Also shows task deadlines, unpaid invoices, quote expirations and expected deliveries.</p>':page===11?'<p>Photos and image attachments from across the project, newest first.</p>':page===5?'<p>Drag tasks between columns or use the status menu. Open a task to assign it or add checklist steps.</p>':''}
- <div class="line filters">${[5,10,11,12].includes(page)?roomPicker():''}<input aria-label="Search records" placeholder="Search ${tabs[page].toLowerCase()}…" value="${esc(query)}" oninput="query=this.value;results()">${statuses?'<select aria-label="Filter status" onchange="filter=this.value;results()"><option value="">All statuses</option>'+statuses.map(s=>'<option '+(s===filter?'selected':'')+'>'+s+'</option>').join('')+'</select>':''}</div><div id=records></div>`)+`<footer>${demo?'Sample records only · Changes discarded on exit':'Shared project · Back up regularly'} &nbsp; ${btn('Backup','go(9)')}</footer>`
+ <div class="line filters">${[2,4,5,6,10,11,12].includes(page)?roomPicker():''}<input aria-label="Search records" placeholder="Search ${tabs[page].toLowerCase()}…" value="${esc(query)}" oninput="query=this.value;results()">${statuses?'<select aria-label="Filter status" onchange="filter=this.value;results()"><option value="">All statuses</option>'+statuses.map(s=>'<option '+(s===filter?'selected':'')+'>'+s+'</option>').join('')+'</select>':''}</div><div id=records></div>`)+`<footer>${demo?'Sample records only · Changes discarded on exit':'Shared project · Back up regularly'} &nbsp; ${btn('Backup','go(9)')}</footer>`
+ if($('#groups')){
+ refreshGroups()
+ const active=$('aside .current')
+ if(active&&innerWidth<=850)active.parentElement.scrollLeft=active.offsetLeft-30
+ }
  if($('#records'))results();if($('#feed'))feed()
 }
 const numeric=['matBudget','workBudget','labor','amount','budget','remaining','extras','price']
 function field(k,x){
- const v=x[k]??'',label=k==='date'?({11:'Photo date',12:'Expected delivery',5:'Due date',3:'Quote expiry',2:'Paid or due date'}[x.t]||'Date'):labels[k]||k[0].toUpperCase()+k.slice(1)
+ const v=k==='amount'&&x.awaiting?'':x[k]??'',label=k==='amount'&&x.t===3?'Quoted price ($) · Leave blank if pending':k==='date'?({11:'Photo date',12:'Expected delivery',5:'Due date',3:'Quote expiry',2:'Paid or due date'}[x.t]||'Date'):labels[k]||k[0].toUpperCase()+k.slice(1)
  let input
  if(refs[k]||options[k]){
  const opts=options[k]?.map(s=>[s,s])||[['',k==='contract'?'Standalone':'None'],...list(refs[k]).filter(z=>k!=='contract'||accepted(z)).map(z=>[z.id,z.name])]
  input=`<select name="${k}">${opts.map(([id,s])=>`<option value="${esc(id)}" ${v===id?'selected':''}>${esc(s)}</option>`).join('')}</select>`
- }else if(numeric.includes(k))input=`<input ${["labor","matBudget","workBudget"].includes(k)?"":"required"} name="${k}" type=number min=0 max=999999999 step=.01 value="${v===''?(['amount','labor','matBudget','workBudget'].includes(k)?'':0):v/100}">`
+ }else if(numeric.includes(k))input=`<input ${(x.t===3&&k==="amount"||["labor","matBudget","workBudget"].includes(k))?"":"required"} name="${k}" type=number min=0 max=999999999 step=.01 value="${v===''?(['amount','labor','matBudget','workBudget'].includes(k)?'':0):v/100}">`
  else if(k==='quantity')input=`<input name=quantity type=number min=.001 max=100000 step=.001 required value="${esc(v)}">`
  else if(k==='file'&&x.t===11)input=`<input name=file type=file accept="image/jpeg,image/png,image/webp" ${v?'':'required'}>`
  else if(k==='file')input=`<input name=file type=file accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx,.xlsx,.csv,.txt" ${x.t===6&&!v?'required':''}>${v?'Replace '+esc(v.name):''}`
@@ -345,18 +562,25 @@ function field(k,x){
  else input=`<input name="${k}" type="${['email','date','url','time'].includes(k)?k:'text'}" ${k==='date'&&[10,11].includes(x.t)?'required':''} ${k==='name'?'required pattern=".*\\S.*"':''} value="${esc(v)}">`
  return '<label>'+label+input+'</label>'
 }
+function editorFields(t,x){
+ const fields=['name',...schemas[t],'notes']
+ const extra=({3:['labor','extras','date','scope','notes','file'],2:['labor','notes','file'],4:['labor','notes','file'],5:['checklist','notes','file'],8:['matBudget','workBudget','notes']})[t]||[]
+ const inputs=a=>a.map(k=>field(k,x)).join('')
+ return inputs(fields.filter(k=>!extra.includes(k)))+(extra.length?'<details '+(x.id?'open':'')+'><summary>'+(t===8?'Room targets & notes':t===3?'Cost breakdown, expiry, notes & file':'More details & files')+'</summary>'+inputs(extra)+'</details>':'')
+}
 function edit(t,id='',contract='',defaults={}){
  const original=get(defaults.source)
- const x=get(id)||{t,contract,quantity:1,room:page===8?roomId:roomFilter,item:original?.item||original?.name,category:original?.category,date:t===10?day||(month===today().slice(0,7)?today():month+'-01'):t===11?today():'',...defaults}
+ const x=get(id)||{t,contract,quantity:1,room:original?.room??(page===8?roomId:roomFilter),item:original?.item||original?.name,category:original?.category,date:t===10?day||(month===today().slice(0,7)?today():month+'-01'):t===11?today():'',...defaults}
  modal.innerHTML=`<div class=line><h2>${id?'Edit':'New'} ${types[t].toLowerCase()}</h2>${btn('Close','modal.close()')}</div>${id?btn('Record history','showHistory("'+id+'")'.replaceAll('"',"'")):''}<p id=modified></p><form>
  ${t===8?'<p>Leave a budget blank to use the sum of category allocations. Enter an amount to set a custom target.</p>':''}
- ${['name',...schemas[t],'notes'].map(k=>field(k,x)).join('')}
+ ${editorFields(t,x)}
  ${t===1?allocationEditor(x)+'<p>Still to book covers future work outside accepted estimates and recorded expenses.</p>':''}
  ${t===3?'<p>Acceptance commits the quoted amount. Adjust still-to-book costs separately for extras or replaced allowances.</p>':''}
  <div class=line>${id?btn('Delete',`removeRow('${id}')`,'bad'):''}<button type=submit class=action>Save</button></div></form>`
  const last=id&&entries().find(z=>z.x.id===id)
  if(last)$('#modified').textContent='Last changed by '+last.e.actor+' · '+new Date(last.e.at).toLocaleString()
- const form=$('form')
+ const form=modal.querySelector('form')
+ form.addEventListener('invalid',e=>{const d=e.target.closest('details');if(d)d.open=true},true)
  if(t===1){
  form.oninput=()=>updateAllocationTotal(form)
  updateAllocationTotal(form)
@@ -369,6 +593,7 @@ function edit(t,id='',contract='',defaults={}){
  syncLabor()
  }
  if(t===3){
+ if(x.awaiting)form.elements.amount.autofocus=true
  const suggestions=document.createElement('datalist')
  suggestions.id='itemNames'
  for(const item of new Set(list(3).map(y=>y.item).filter(Boolean)))suggestions.append(new Option(item,item))
@@ -399,6 +624,11 @@ function edit(t,id='',contract='',defaults={}){
  e.preventDefault()
  const data=new FormData(form),next={t,id:id||crypto.randomUUID()}
  for(const [k,v] of data)if(k!=='file'&&k!=='release')next[k]=numeric.includes(k)?Math.round(Number(v)*100):v.trim()
+ if(t===3&&data.get('amount')===''){
+ if(accepted(next))return alert('Enter a quote amount before accepting.')
+ next.awaiting=true
+ }
+ if(t===2&&x.dueDate)next.dueDate=x.dueDate
  if(t===1)next.allocations=readAllocations(form)
  for(const k of ['labor','matBudget','workBudget'])if(data.get(k)==='')delete next[k]
  if(next.contract)for(const k of ['category','vendor','room','labor'])delete next[k]
@@ -420,14 +650,14 @@ function edit(t,id='',contract='',defaults={}){
  query=filter=''
  const release=Math.round(Number(data.get('release'))*100)
  let updated=id?rows.map(z=>z===x?next:z):[next,...rows]
- if(t===8)roomId=next.id
- if(t===3&&next.room){
- if(original&&!original.item&&next.item===original.name&&original.room===next.room)
+ if(t===8||t===3&&page===8)roomId=t===8?next.id:next.room||''
+ if(t===3){
+ if(original&&!original.item&&next.item===original.name&&(original.room||'')===(next.room||''))
  updated=updated.map(z=>z===original?{...z,item:next.item}:z)
- const same=z=>z.t===3&&z.room===next.room&&groupKey(z)===groupKey(next)
+ const same=z=>z.t===3&&(z.room||'')===(next.room||'')&&groupKey(z)===groupKey(next)
  const otherAccepted=updated.some(z=>z!==next&&same(z)&&accepted(z))
  if(accepted(next)&&otherAccepted)return alert('This item already has an accepted estimate. Use a different item name for separate work.')
- next.pick=!!x.pick&&next.approval==='Review'&&!otherAccepted
+ next.pick=!next.awaiting&&!!x.pick&&next.approval==='Review'&&!otherAccepted
  if(accepted(next)||next.pick)updated=updated.map(z=>z!==next&&same(z)?{...z,pick:false}:z)
  }
  save(updated.map(z=>release&&z.id===next.category?{...z,remaining:z.remaining-release}:z))
@@ -460,14 +690,19 @@ async function restore(file){
  if(!file)return
  try{
  const data=JSON.parse(await file.text()),a=data.rows
- if(data.format!=='project1'&&data.format!==String.fromCharCode(104,97,114,118,101,121,49)||!Array.isArray(a)||a.some(x=>!Number.isInteger(x.t)||x.t<1||x.t>12||x.t===9||(x.item!=null&&typeof x.item!=='string')||typeof x.name!=='string'||typeof x.id!=='string'||!/^[\w-]+$/.test(x.id)||numeric.some(k=>k in x&&!Number.isSafeInteger(x[k]))||(x.file&&typeof x.file.data!=='string'))||new Set(a.map(x=>x.id)).size!==a.length)throw Error()
+ if(data.format!=='project1'&&data.format!==String.fromCharCode(104,97,114,118,101,121,49)||!Array.isArray(a)||a.some(x=>!Number.isInteger(x.t)||x.t<1||(x.t>12&&x.t!==15)||x.t===9||(x.t===15&&(!Array.isArray(x.lines)||typeof x.at!=='string'||!Number.isSafeInteger(x.amount)||x.lines.some(l=>!Array.isArray(l.choices)||!Number.isSafeInteger(l.amount))))||(x.item!=null&&typeof x.item!=='string')||typeof x.name!=='string'||typeof x.id!=='string'||!/^[\w-]+$/.test(x.id)||numeric.some(k=>k in x&&!Number.isSafeInteger(x[k]))||(x.file&&typeof x.file.data!=='string'))||new Set(a.map(x=>x.id)).size!==a.length)throw Error()
  const log=data.journal||[]
  if(!Array.isArray(log)||log.some(e=>!Array.isArray(e.changes)||e.changes.some(c=>!c.before&&!c.after||[c.before,c.after].some(x=>x&&(!/^[\w-]+$/.test(x.id)||!Number.isInteger(x.t)||!types[x.t])))))throw Error()
  if(!demo&&confirm('Replace the current project with '+a.length+' records?'))await save(a,"Import",log)
  }catch{alert('Invalid backup file.')}
 }
 tabs.push('Schedule','Photos','Materials')
-types.push('','Event','Photo','Material')
+types.push('','Event','Photo','Material','','','Budget version')
+tabs[8]='Design & quotes';tabs[2]='Costs';types[3]='Quote'
+labels.labor='Labor included ($) · Blank if unknown'
+labels.item='Item (e.g. Range)'
+labels.amount='Amount ($)'
+labels.extras='Additional costs to compare ($)'
 schemas.push([],['event','date','time','room','vendor','owner','file'],['stage','date','room','file'],['selection','room','vendor','sku','quantity','price','date','url','expense','file'])
 schemas[5].push('checklist')
 Object.assign(labels,{checklist:'Checklist · One step per line, prefix completed steps with [x]',sku:'Model / color / SKU',price:'Unit price ($)',url:'Product link',expense:'Linked expense',quantity:'Quantity',stage:'Photo stage',selection:'Purchase status'})
@@ -531,7 +766,7 @@ function materials(a){
  <div class=tiles>${a.map(x=>`<article><small>${esc(x.selection)}</small>${card(x)}
  <p>${esc(x.sku)}<br>${esc(x.quantity)} × ${money(x.price)} = <b>${money(total(x))}</b></p>
  ${/^https?:\/\//i.test(x.url)?'<a target="_blank" rel="noopener noreferrer" href="'+esc(x.url)+'">Product ↗</a>':''}
- ${x.expense?btn('Expense · '+nameOf(x.expense),`edit(2,'${x.expense}')`):''}</article>`).join('')}</div>`
+ ${x.expense?btn('Expense · '+nameOf(x.expense),`edit(2,'${x.expense}')`):btn('Use as quote',"estimateProduct('"+x.id+"')")}</article>`).join('')}</div>`
 }
 
 tabs.push('Activity','Recycle bin')
@@ -573,6 +808,7 @@ function delta(c){
  const a=c.before||{},b=c.after||{}
  function display(k,v){
  if(v==null||v==='')return '—'
+ if(k==='lines')return v.map(l=>l.name+' '+money(l.amount)).join(', ')
  if(k==='allocations')return v.map(a=>(nameOf(a.room)||a.room)+' '+money(a.materials)+' materials / '+money(a.labor)+' labor').join(', ')||'—'
  if(k==='file')return v.name
  if(numeric.includes(k))return money(v)
@@ -605,7 +841,7 @@ function exportLog(){
  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));download(url,'activity.csv');setTimeout(()=>URL.revokeObjectURL(url),30000)
 }
 function recent(){
- return '<article><div class=line><h2>Recent activity</h2>'+btn('View activity →','go(13)')+'</div>'+ (entries().slice(0,4).map(({e,c,x})=>line(btn(x.name,`showHistory('${x.id}')`),esc((e.reason||action(c))+' · '+e.actor+' · '+new Date(e.at).toLocaleString()))).join('')||'Changes will appear here.')+'</article>'
+ return '<article><div class=line><h2>Recent activity</h2>'+btn('View activity','go(13)')+'</div>'+ (entries().slice(0,4).map(({e,c,x})=>line(btn(x.name,`showHistory('${x.id}')`),esc((e.reason||action(c))+' · '+e.actor+' · '+new Date(e.at).toLocaleString()))).join('')||'Changes will appear here.')+'</article>'
 }
 
 const cfg=window.settings
@@ -658,7 +894,7 @@ async function loadCloud(){
  }
  projectName=record.payload.projectName||'Renovation Tracker'
  $('header strong').textContent='⌂  '+projectName
- rows=live=record.payload.rows;journal=record.payload.journal;version=record.revision
+ rows=live=record.payload.rows;page=snapshots().length?2:8;journal=record.payload.journal;version=record.revision
  render()
 }
 async function signOut(){
@@ -672,7 +908,7 @@ async function connect(){
  $('header div').insertAdjacentHTML('beforeend',btn('Sign out','signOut()',''))
  let polling=false
  setInterval(async()=>{
- if(polling||busy||demo||modal.open||document.hidden)return
+ if(polling||busy||demo||modal.open||$('#inline')||$('.pick details[open]')||document.hidden)return
  polling=true
  try{
  const [state]=await (await api(table+'&select=revision')).json()
@@ -710,3 +946,4 @@ async function login(){
 login()
 
 </script></html>
+
