@@ -34,6 +34,12 @@ aside button{display:block;width:100%;text-align:left;padding:12px;overflow-wrap
 .chosen{background:#eff5e9;border-radius:9px}
 .rooms h2{margin:0}.rooms p{margin:10px 0 16px}
 @media(max-width:850px){.rooms{display:block}aside{display:flex;gap:8px;overflow:auto;margin-bottom:12px}aside button{width:auto;white-space:nowrap}.quote{grid-template-columns:1fr 1fr}.meters>div+div{margin-top:15px}}
+.alloc{border:1px solid #ccd6ce;border-radius:10px;margin:12px 0;padding:12px;min-width:0}
+.alloc legend,.alloc output{font-weight:bold}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.split label{min-width:0}
+button:disabled{opacity:.5;cursor:not-allowed}
+th:nth-child(2),td:nth-child(2){text-align:left}
 </style>
 <header><div><strong>⌂ &nbsp; Renovation Tracker</strong><button id=mode onclick="toggleDemo()"></button></div><nav></nav></header>
 <main>Opening local storage…</main><dialog></dialog><div id=notice role=status></div>
@@ -43,7 +49,7 @@ const $=q=>document.querySelector(q), main=$('main'), modal=$('dialog')
 const tabs=['Overview','Budget','Expenses','Estimates','Changes','Tasks','Documents','Contacts','Rooms','Backup']
 const types=['','Category','Expense','Estimate','Change order','Task','Document','Contact','Room']
 const schemas=[[],['budget','remaining'],['amount','labor','contract','category','room','vendor','payment','date','file'],['item','amount','labor','extras','url','category','room','vendor','approval','date','scope','file'],['amount','labor','contract','category','room','vendor','approval','date','file'],['room','vendor','owner','status','date','priority','file'],['kind','room','vendor','category','file'],['trade','phone','email'],['matBudget','workBudget']]
-const labels={pick:'In room plan',item:'Item to compare (e.g. Fridge)',matBudget:'Materials budget ($)',workBudget:'Labor budget ($)',labor:'Labor included in amount ($) · Enter 0 for materials only, or leave blank if unknown',remaining:'Other work still to book ($)',budget:'Allocated budget ($)',amount:'Amount incl. tax ($)',extras:'Excluded costs for comparison ($)',contract:'Against accepted estimate',vendor:'Contact / contractor',scope:'Inclusions, exclusions and lead time',owner:'Assigned to',file:'Attach PDF, image or office file (up to 15 MB)'}
+const labels={allocations:'Room allocations',pick:'In room plan',item:'Item to compare (e.g. Fridge)',matBudget:'Materials budget ($)',workBudget:'Labor budget ($)',labor:'Labor included in amount ($) · Enter 0 for materials only, or leave blank if unknown',remaining:'Other work still to book ($)',budget:'Allocated budget ($)',amount:'Amount incl. tax ($)',extras:'Excluded costs for comparison ($)',contract:'Against accepted estimate',vendor:'Contact / contractor',scope:'Inclusions, exclusions and lead time',owner:'Assigned to',file:'Attach PDF, image or office file (up to 15 MB)'}
 const options={approval:['Review','Accepted','Rejected'],payment:['Paid','Unpaid'],priority:['Normal','High','Low'],status:['To do','In progress','Blocked','Done'],kind:['Estimate','Receipt','Invoice','Contract','Plan','Permit','Warranty','Photo','Other']}
 const refs={category:1,room:8,vendor:7,contract:3}
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -75,6 +81,7 @@ async function start(){
 }
 async function save(next,reason='',imported=[]){
  if(busy)return
+ if(!validAllocations(next))return alert('Check room allocations. Each room must exist and the splits must fit the category budget.')
  if(!demo&&!actor&&!identify())return
  const diff=changes(next)
  const entry={actor:demo?'Sample':actor,at:new Date().toISOString(),reason,changes:diff}
@@ -98,11 +105,11 @@ async function save(next,reason='',imported=[]){
 function toggleDemo(){
  if(busy)return;sampleLog=[];toast('');roomId='';demo=!demo
  rows=demo?[
- {id:'a',t:1,name:'Kitchen',budget:3500000,remaining:1400000},
+ {id:'a',t:1,name:'Kitchen',allocations:[{room:'e',materials:2400000,labor:1100000}],budget:3500000,remaining:1400000},
  {id:'b',t:1,name:'Electrical',budget:1200000,remaining:0},
  {id:'c',t:1,name:'Reserve',budget:500000,remaining:0},
  {id:'d',t:7,name:'Elm Electric',trade:'Electrical'},
- {id:'e',t:8,name:'Kitchen',matBudget:2400000,workBudget:1100000},
+ {id:'e',t:8,name:'Kitchen'},
  {id:'bath',t:8,name:'Bathroom',matBudget:600000,workBudget:400000},
  {id:'fr1',t:3,item:'Fridge',name:'Counter-depth',room:'e',category:'a',amount:240000,labor:10000,approval:'Review',pick:true},
  {id:'fr2',t:3,item:'Fridge',name:'French door',room:'e',category:'a',amount:315000,labor:15000,approval:'Review'},
@@ -135,13 +142,68 @@ function overview(){
  <article class=line>${[[5,tasks.length+' open tasks'],[2,money(sum(invoices,x=>x.amount))+' due'],[3,bids.length+' bids to review'],[6,rows.filter(x=>x.file).length+' files']].map(([i,s])=>btn(s+' →','go('+i+')')).join('')}</article>`
 }
 const byDate=(a,b)=>(a.date||'z').localeCompare(b.date||'z')
+const allocated=a=>a.materials+a.labor
+function validAllocations(records){
+ const rooms=new Set(records.filter(x=>x.t===8).map(x=>x.id))
+ return records.every(x=>{
+ if(x.allocations===undefined)return true
+ const a=x.allocations
+ return x.t===1&&Array.isArray(a)&&a.every(v=>v&&rooms.has(v.room)&&
+ [v.materials,v.labor].every(n=>Number.isSafeInteger(n)&&n>=0))&&
+ new Set(a.map(v=>v.room)).size===a.length&&sum(a,allocated)<=x.budget
+ })
+}
+function allocationSummary(category){
+ const a=category.allocations||[],left=category.budget-sum(a,allocated)
+ return a.map(v=>btn(nameOf(v.room)+' · '+money(allocated(v)),"chooseRoom('"+v.room+"')")+'<br>').join('')+
+ (left||!a.length?'<span class=muted>'+money(left)+' unallocated</span>':'')
+}
+function allocationEditor(x){
+ const rooms=list(8)
+ return '<fieldset class=alloc><legend>Room allocations</legend>'+
+ (rooms.length?rooms.map(r=>{
+ const a=x.allocations?.find(v=>v.room===r.id)
+ return `<div data-room="${esc(r.id)}"><strong>${esc(r.name)}</strong><div class=split>${['materials','labor'].map(k=>
+ `<label>${k==='materials'?'Materials':'Labor'} ($)<input type=number min=0 step=.01 max=999999999 placeholder="0" value="${a?.[k]?a[k]/100:''}" aria-label="${esc(r.name)} ${k}"></label>`).join('')}</div></div>`
+ }).join(''):'<p>Add a room in Rooms to allocate this budget.</p>')+
+ '<output id=allocationTotal aria-live=polite></output></fieldset>'
+}
+function readAllocations(form){
+ return Array.from(form.querySelectorAll('[data-room]'),el=>{
+ const [materials,labor]=Array.from(el.querySelectorAll('input'),i=>Math.round(Number(i.value)*100))
+ return {room:el.dataset.room,materials,labor}
+ }).filter(v=>allocated(v)>0)
+}
+function updateAllocationTotal(form){
+ const used=sum(readAllocations(form),allocated)
+ const left=Math.round(Number(form.elements.budget.value)*100)-used
+ const output=form.querySelector('#allocationTotal')
+ output.textContent=money(used)+' allocated · '+money(Math.abs(left))+(left<0?' over budget':' unallocated')
+ output.className=left<0?'bad':''
+ form.querySelector('button[type=submit]').disabled=left<0
+}
+function roomBudget(r){
+ const items=list(1).flatMap(c=>(c.allocations||[]).filter(a=>a.room===r.id).map(a=>({...a,category:c})))
+ const materials=sum(items,a=>a.materials),labor=sum(items,a=>a.labor)
+ const matTarget=r.matBudget??materials,laborTarget=r.workBudget??labor
+ return {items,materials,labor,matTarget,laborTarget,total:matTarget+laborTarget}
+}
+function roomAllocations(r,b){
+ const manual=r.matBudget!=null||r.workBudget!=null
+ return `<article><div class=line><h2>Budget by category</h2>${btn('Budget →','go(1)')}</div>
+ ${b.items.map(a=>line(btn(a.category.name,"edit(1,'"+a.category.id+"')")+
+ '<span>'+money(a.materials)+' materials · '+money(a.labor)+' labor</span>','<b>'+money(allocated(a))+'</b>')).join('')||
+ '<p>Open a budget category to allocate materials and labor to this room.</p>'}
+ ${b.items.length?line('Total allocated<span>'+money(b.materials)+' materials · '+money(b.labor)+' labor</span>','<b>'+money(b.materials+b.labor)+'</b>'):''}
+ ${manual?'<p>Custom targets apply to '+[r.matBudget!=null?'materials':'',r.workBudget!=null?'labor':''].filter(Boolean).join(' and ')+'. Clear those fields in Edit room &amp; budget to use category totals.</p>':''}</article>`
+}
 function budgetTable(){
  const keys=Object.keys(metrics)
  function row(x){
  const c=costs(x?rows.filter(y=>y===x||linked(y).category===x.id):rows)
- return '<tr><td>'+(x?btn(x.name,`edit(1,'${x.id}')`):'Project total')+keys.map(k=>'<td>'+value(k,c[k])).join('')
+ return '<tr><td>'+(x?btn(x.name,`edit(1,'${x.id}')`):'Project total')+'<td>'+(x?allocationSummary(x):money(sum(list(1),v=>sum(v.allocations||[],allocated)))+' allocated')+keys.map(k=>'<td>'+value(k,c[k])).join('')
  }
- return `<article class=scroll><table><tr><th>Category${Object.values(metrics).map(s=>'<th>'+s).join('')}${list(1).map(row).join('')}${row()}</table></article><p>Forecast includes payments, unpaid commitments and work still to book. Review the remaining estimate after changes or cancellations. Reversing approval does not restore allowances. Project totals include uncategorized costs.</p>`
+ return `<article class=scroll><table><tr><th>Category<th>Room allocations${Object.values(metrics).map(s=>'<th>'+s).join('')}${list(1).map(row).join('')}${row()}</table></article><p>Forecast includes payments, unpaid commitments and work still to book. Review the remaining estimate after changes or cancellations. Reversing approval does not restore allowances. Project totals include uncategorized costs.</p>`
 }
 function card(x,compact=false){
  const y=linked(x), overdue=x.date&&x.date<today()&&(x.t===5&&x.status!=='Done'||x.payment==='Unpaid')
@@ -201,7 +263,7 @@ function roomCosts(records){
  totals.total=Object.values(totals).reduce((a,b)=>a+b,0)
  return totals
 }
-const roomLimit=r=>(r.matBudget||0)+(r.workBudget||0)
+const roomLimit=r=>roomBudget(r).total
 const balance=n=>'<b class="'+(n<0?'bad':'')+'">'+money(Math.abs(n))+(n<0?' over':' left')+'</b>'
 function chooseRoom(id){roomId=id;go(8)}
 function pickOption(id){
@@ -217,7 +279,7 @@ function roomView(){
  const heading='<div class=line><h1>Rooms</h1>'+add(8)+'</div>'
  if(!r)return heading+'<article class=hero><h2>Plan your first room</h2><p>Add a room and set materials and labor budgets. Then compare options for each item, like a fridge or cabinets.</p>'+btn('Add a room','edit(8)','action')+'</article>'
  roomId=r.id
- const records=roomRecords(r.id),plan=roomCosts(records),actual=costs(records),limit=roomLimit(r)
+ const records=roomRecords(r.id),plan=roomCosts(records),actual=costs(records),targets=roomBudget(r),limit=targets.total
  const groups=new Map()
  for(const x of records.filter(x=>x.t===3)){
  const key=groupKey(x)
@@ -243,10 +305,11 @@ function roomView(){
  return heading+`<div class=rooms><aside>${rooms.map(x=>btn(x.name+' · '+money(roomLimit(x)),"chooseRoom('"+x.id+"')",x===r?'action':'')).join('')}</aside>
  <div style="min-width:0"><article class=roomSummary><div class=line><h2>${esc(r.name)}</h2>${btn('Edit room & budget',"edit(8,'"+r.id+"')")}</div>
  <div class=line><div><small>Room plan</small><div class=amount>${money(plan.total)}</div>of ${money(limit)} budgeted</div>${balance(limit-plan.total)}</div>
- <div class="grid meters">${meter('Materials',plan.materials,r.matBudget||0)}${meter('Labor',plan.labor,r.workBudget||0)}</div>
+ <div class="grid meters">${meter('Materials',plan.materials,targets.matTarget)}${meter('Labor',plan.labor,targets.laborTarget)}</div>
  ${plan.unknown?line('Unclassified costs, including any invoice overages',money(plan.unknown)):''}${plan.extras?line('Comparison extras',money(plan.extras)):''}
  <div class="line row"><div>Paid <b>${money(actual.settled)}</b></div><div>Committed, unpaid <b>${money(actual.unpaid)}</b></div><div>Options <b>${money(plan.total-actual.forecast)}</b></div></div>
  ${r.notes?'<p>'+esc(r.notes)+'</p>':''}</article>
+ ${roomAllocations(r,targets)}
  <div class=line><h2>Estimates & options</h2>${btn('+ Estimate','edit(3)','action')}</div>
  <p>Try one quote per item to see its effect on the room. Your choice is saved for everyone. Accepting a quote locks that item into the plan. Only accepted quotes affect project commitments.</p>
  ${[...groups.values()].map(comparison).join('')||'<article>Add your first estimate and give it an item name, like Fridge. Use + Option for another model.</article>'}
@@ -254,7 +317,7 @@ function roomView(){
  <p>Product prices are for reference. Use an estimate to compare options in the room plan.</p>
  ${products.map(x=>line(btn(x.name,"edit(12,'"+x.id+"')")+' · '+esc(x.selection)+' · '+money(Math.round(x.quantity*x.price)),x.expense?'Linked expense':btn('Use as estimate',"estimateProduct('"+x.id+"')"))).join('')}</article>
  <article><div class=line><h2>Room records</h2>${add(2)} ${add(4)}</div>${other.map(x=>card(x)).join('')||'No other records yet.'}</article>
- <p>Room budgets are planning targets. Set project allocations separately in Budget to avoid double counting.</p></div></div>`
+ </div></div>`
 }
 function render(){
  $('#mode').textContent=demo?'Sample data · Return to my project':'Shared project · Explore sample'
@@ -274,7 +337,7 @@ function field(k,x){
  if(refs[k]||options[k]){
  const opts=options[k]?.map(s=>[s,s])||[['',k==='contract'?'Standalone':'None'],...list(refs[k]).filter(z=>k!=='contract'||accepted(z)).map(z=>[z.id,z.name])]
  input=`<select name="${k}">${opts.map(([id,s])=>`<option value="${esc(id)}" ${v===id?'selected':''}>${esc(s)}</option>`).join('')}</select>`
- }else if(numeric.includes(k))input=`<input ${k==="labor"?"":"required"} name="${k}" type=number min=0 max=999999999 step=.01 value="${v===''?(['amount','labor'].includes(k)?'':0):v/100}">`
+ }else if(numeric.includes(k))input=`<input ${["labor","matBudget","workBudget"].includes(k)?"":"required"} name="${k}" type=number min=0 max=999999999 step=.01 value="${v===''?(['amount','labor','matBudget','workBudget'].includes(k)?'':0):v/100}">`
  else if(k==='quantity')input=`<input name=quantity type=number min=.001 max=100000 step=.001 required value="${esc(v)}">`
  else if(k==='file'&&x.t===11)input=`<input name=file type=file accept="image/jpeg,image/png,image/webp" ${v?'':'required'}>`
  else if(k==='file')input=`<input name=file type=file accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx,.xlsx,.csv,.txt" ${x.t===6&&!v?'required':''}>${v?'Replace '+esc(v.name):''}`
@@ -286,13 +349,18 @@ function edit(t,id='',contract='',defaults={}){
  const original=get(defaults.source)
  const x=get(id)||{t,contract,quantity:1,room:page===8?roomId:roomFilter,item:original?.item||original?.name,category:original?.category,date:t===10?day||(month===today().slice(0,7)?today():month+'-01'):t===11?today():'',...defaults}
  modal.innerHTML=`<div class=line><h2>${id?'Edit':'New'} ${types[t].toLowerCase()}</h2>${btn('Close','modal.close()')}</div>${id?btn('Record history','showHistory("'+id+'")'.replaceAll('"',"'")):''}<p id=modified></p><form>
+ ${t===8?'<p>Leave a budget blank to use the sum of category allocations. Enter an amount to set a custom target.</p>':''}
  ${['name',...schemas[t],'notes'].map(k=>field(k,x)).join('')}
- ${t===1?'<p>Still to book covers future work outside accepted estimates and recorded expenses.</p>':''}
+ ${t===1?allocationEditor(x)+'<p>Still to book covers future work outside accepted estimates and recorded expenses.</p>':''}
  ${t===3?'<p>Acceptance commits the quoted amount. Adjust still-to-book costs separately for extras or replaced allowances.</p>':''}
- <div class=line>${id?btn('Delete',`removeRow('${id}')`,'bad'):''}<button class=action>Save</button></div></form>`
+ <div class=line>${id?btn('Delete',`removeRow('${id}')`,'bad'):''}<button type=submit class=action>Save</button></div></form>`
  const last=id&&entries().find(z=>z.x.id===id)
  if(last)$('#modified').textContent='Last changed by '+last.e.actor+' · '+new Date(last.e.at).toLocaleString()
  const form=$('form')
+ if(t===1){
+ form.oninput=()=>updateAllocationTotal(form)
+ updateAllocationTotal(form)
+ }
  if(form.elements.labor){
  const syncLabor=()=>{
  form.elements.labor.max=form.elements.amount.value||999999999
@@ -331,7 +399,8 @@ function edit(t,id='',contract='',defaults={}){
  e.preventDefault()
  const data=new FormData(form),next={t,id:id||crypto.randomUUID()}
  for(const [k,v] of data)if(k!=='file'&&k!=='release')next[k]=numeric.includes(k)?Math.round(Number(v)*100):v.trim()
- if(data.get('labor')==='')delete next.labor
+ if(t===1)next.allocations=readAllocations(form)
+ for(const k of ['labor','matBudget','workBudget'])if(data.get(k)==='')delete next[k]
  if(next.contract)for(const k of ['category','vendor','room','labor'])delete next[k]
  if(t===3&&id&&!accepted(next)&&rows.some(z=>z.contract===id))return alert('Unlink payments and changes first.')
  const f=data.get('file')
@@ -366,6 +435,7 @@ function edit(t,id='',contract='',defaults={}){
  modal.showModal();modal.scrollTop=0
 }
 function removeRow(id){
+ if(list(1).some(c=>c.allocations?.some(a=>a.room===id)))return alert('Remove this room’s budget allocations first.')
  if(rows.some(x=>Object.keys(refs).some(k=>x[k]===id)))return alert('Unlink dependent records first.')
  if(confirm('Delete this record and any attached file?'))save(rows.filter(x=>x.id!==id))
 }
@@ -503,6 +573,7 @@ function delta(c){
  const a=c.before||{},b=c.after||{}
  function display(k,v){
  if(v==null||v==='')return '—'
+ if(k==='allocations')return v.map(a=>(nameOf(a.room)||a.room)+' '+money(a.materials)+' materials / '+money(a.labor)+' labor').join(', ')||'—'
  if(k==='file')return v.name
  if(numeric.includes(k))return money(v)
  return refs[k]?nameOf(v)||v:String(v)
