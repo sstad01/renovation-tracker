@@ -133,6 +133,14 @@ article,.group{padding:15px 16px}.group{padding-bottom:2px}
 .workspace .filters{margin-bottom:12px}
 .tools{gap:9px}
 }
+.taskRooms{position:relative;max-width:100%}
+.taskRooms>summary{background:white;border:1px solid #ccd9d3;border-radius:10px;padding:10px 13px;cursor:pointer;overflow-wrap:anywhere}
+.taskRooms[open]>summary{margin:0}
+.taskRooms>div{position:absolute;z-index:8;top:calc(100% + 4px);left:0;background:white;border:1px solid #ccd9d3;border-radius:12px;box-shadow:0 8px 24px #173c3026;padding:8px;width:min(245px,75vw);max-height:45vh;overflow:auto}
+.taskRooms label{display:flex;align-items:center;gap:10px;margin:0;padding:9px;cursor:pointer}
+.taskRooms label:hover{background:#eef5f1}
+.taskRooms input[type=checkbox]{width:17px;height:17px;margin:0;accent-color:#176451}
+@media(max-width:760px){.filters .taskRooms{flex-basis:100%}}
 </style>
 <header><div><strong>⌂ &nbsp; Renovation Tracker</strong><button id=mode onclick="toggleDemo()"></button></div><nav></nav><nav id=more></nav></header>
 <main>Opening local storage…</main><dialog></dialog><div id=notice role=status></div>
@@ -219,7 +227,7 @@ function toggleDemo(){
  {id:'k',t:3,item:'Cabinets',labor:200000,name:'Cabinets · Mill House',room:'e',category:'a',amount:1360000,extras:0,scope:'Installation included',approval:'Review'}
  ]:live;go(snapshots().length?2:8)
 }
-function go(n){if(n===3)n=8;more=false;roomId='';focusId="";page=n;roomFilter=day='';month=today().slice(0,7);filter=query='';render();scrollTo(0,0)}
+function go(n){taskRooms.clear();if(n===3)n=8;more=false;roomId='';focusId="";page=n;roomFilter=day='';month=today().slice(0,7);filter=query='';render();scrollTo(0,0)}
 const btn=(label,action,cls='link')=>`<button type=button class="${cls}" onclick="${action}">${esc(label)}</button>`
 const add=t=>btn('+ '+types[t],`edit(${t})`,'action')
 const line=(a,b)=>`<div class="row line"><div>${a}</div>${b}</div>`
@@ -318,14 +326,67 @@ function card(x,compact=false){
  ${x.t===3&&accepted(x)?btn('+ Payment',`edit(2,'','${x.id}')`):''}</div>${related}</div>`
 }
 function complete(id){save(rows.map(x=>x.id===id?{...x,status:x.status==='Done'?'To do':'Done'}:x))}
+let taskCategory=''
+const taskRooms=new Set()
+function isMortgageTask(x){
+ const contact=get(x.vendor)||get(linked(x).vendor)
+ return /\bmortgages?\b/i.test([x.name,contact?.trade,contact?.name].join(' '))
+}
+function matchesTaskCategory(x){
+ if(taskCategory==='closing')return /\b(closing|settlement|before signing|final walk[ -]?through)\b/i.test([x.name,x.notes].join(' '))
+ return !taskCategory||isMortgageTask(x)===(taskCategory==='mortgage')
+}
+function taskRoomLabel(){
+ if(!taskRooms.size)return 'All rooms'
+ if(taskRooms.size>1)return taskRooms.size+' rooms selected'
+ return nameOf([...taskRooms][0])||'No room assigned'
+}
+function taskRoomPicker(){
+ const rooms=[{id:'',name:'No room assigned'},...list(8)]
+ return `<details class="taskRooms" onkeydown="if(event.key==='Escape'){this.open=false;this.querySelector('summary').focus()}">
+ <summary>${esc(taskRoomLabel())}</summary><div role="group" aria-label="Filter tasks by room">
+ <button type="button" onclick="clearTaskRooms(this)">All rooms</button>
+ ${rooms.map(r=>`<label><input type="checkbox" value="${esc(r.id)}" ${taskRooms.has(r.id)?'checked':''} onchange="toggleTaskRoom(this)">${esc(r.name)}</label>`).join('')}
+ </div></details>`
+}
+function toggleTaskRoom(input){
+ if(input.checked)taskRooms.add(input.value)
+ else taskRooms.delete(input.value)
+ input.closest('details').querySelector('summary').textContent=taskRoomLabel()
+ results()
+}
+function clearTaskRooms(button){
+ taskRooms.clear()
+ const menu=button.closest('details')
+ menu.querySelectorAll('input').forEach(input=>input.checked=false)
+ menu.querySelector('summary').textContent=taskRoomLabel()
+ menu.open=false
+ results()
+}
+document.addEventListener('click',event=>{
+ const menu=document.querySelector('.taskRooms[open]')
+ if(menu&&!menu.contains(event.target))menu.open=false
+})
+function taskCategoryPicker(){
+ return `<select aria-label="Task category" onchange="taskCategory=this.value;results()">
+ <option value="">All tasks</option>
+ <option value="mortgage" ${taskCategory==='mortgage'?'selected':''}>Mortgage</option>
+ <option value="closing" ${taskCategory==='closing'?'selected':''}>Closing</option>
+ <option value="other" ${taskCategory==='other'?'selected':''}>Hide mortgage</option>
+ </select>`
+}
 function results(){
  let a=page===6?rows.filter(x=>x.file):list(page)
  if(page===10)a=rows.filter(x=>x.t===10||x.t===5||x.payment==='Unpaid'||x.approval==='Review'&&x.t===3||x.selection==='Ordered')
  if(page===11)a=rows.filter(isPhoto)
  if(roomFilter)a=a.filter(x=>linked(x).room===roomFilter)
- if(page===5)a.sort(byDate)
+ if(page===5){
+ if(taskRooms.size)a=a.filter(x=>taskRooms.has(linked(x).room||''))
+ a=a.filter(matchesTaskCategory)
+ a.sort(byDate)
+ }
  a=a.filter(x=>[x.name,x.item,x.notes,x.sku,x.event,x.scope,x.owner,x.kind,x.trade,x.file?.name,...Object.keys(refs).map(k=>nameOf(linked(x)[k]))].join(' ').toLowerCase().includes(query.toLowerCase())&&(!filter||[x.status,x.payment,x.approval,x.stage,x.selection].includes(filter)))
- $('#records').innerHTML=page===10?calendar(a):page===5&&board?taskBoard(a):page===11&&a.length?gallery(a):page===12&&a.length?materials(a):a.length?(page===3?'<div class=grid>'+a.map(x=>'<article>'+card(x)+'</article>').join('')+'</div>':'<article>'+a.map(x=>card(x)).join('')+'</article>'):'<article>'+(filter||query?'No matches.':'No records yet. Use the add button above.')+'</article>'
+ $('#records').innerHTML=page===10?calendar(a):page===5&&board?taskBoard(a):page===11&&a.length?gallery(a):page===12&&a.length?materials(a):a.length?(page===3?'<div class=grid>'+a.map(x=>'<article>'+card(x)+'</article>').join('')+'</div>':'<article>'+a.map(x=>card(x)).join('')+'</article>'):'<article>'+(filter||query||roomFilter||page===5&&(taskCategory||taskRooms.size)?'No matches.':'No records yet. Use the add button above.')+'</article>'
 }
 let roomId=''
 const groupKey=x=>x.item?'item:'+x.item.trim().toLowerCase():'single:'+x.id
@@ -539,7 +600,7 @@ function render(){
  const statuses=options[({2:'payment',3:'approval',4:'approval',5:'status',11:'stage',12:'selection'})[page]]
  main.innerHTML=(page===0?overview()+recent():page===8?design():page===1?budgetView():page>=13?stream():page===9?backupPage():`${page===2?costView():`<div class=line><h1>${tabs[page]}</h1>${page===5?btn(board?'List view':'Board view','board=!board;render()'):''}${add(page)}</div>`}
  ${page===10?'<p>Pick a day to add events. Also shows task deadlines, unpaid invoices, quote expirations and expected deliveries.</p>':page===11?'<p>Photos and image attachments from across the project, newest first.</p>':page===5?'<p>Drag tasks between columns or use the status menu. Open a task to assign it or add checklist steps.</p>':''}
- <div class="line filters">${[2,4,5,6,10,11,12].includes(page)?roomPicker():''}<input aria-label="Search records" placeholder="Search ${tabs[page].toLowerCase()}…" value="${esc(query)}" oninput="query=this.value;results()">${statuses?'<select aria-label="Filter status" onchange="filter=this.value;results()"><option value="">All statuses</option>'+statuses.map(s=>'<option '+(s===filter?'selected':'')+'>'+s+'</option>').join('')+'</select>':''}</div><div id=records></div>`)+`<footer>${demo?'Sample records only · Changes discarded on exit':'Shared project · Back up regularly'} &nbsp; ${btn('Backup','go(9)')}</footer>`
+ <div class="line filters">${page===5?taskCategoryPicker()+taskRoomPicker():''}${[2,4,6,10,11,12].includes(page)?roomPicker():''}<input aria-label="Search records" placeholder="Search ${tabs[page].toLowerCase()}…" value="${esc(query)}" oninput="query=this.value;results()">${statuses?'<select aria-label="Filter status" onchange="filter=this.value;results()"><option value="">All statuses</option>'+statuses.map(s=>'<option '+(s===filter?'selected':'')+'>'+s+'</option>').join('')+'</select>':''}</div><div id=records></div>`)+`<footer>${demo?'Sample records only · Changes discarded on exit':'Shared project · Back up regularly'} &nbsp; ${btn('Backup','go(9)')}</footer>`
  if($('#groups')){
  refreshGroups()
  const active=$('aside .current')
@@ -570,7 +631,7 @@ function editorFields(t,x){
 }
 function edit(t,id='',contract='',defaults={}){
  const original=get(defaults.source)
- const x=get(id)||{t,contract,quantity:1,room:original?.room??(page===8?roomId:roomFilter),item:original?.item||original?.name,category:original?.category,date:t===10?day||(month===today().slice(0,7)?today():month+'-01'):t===11?today():'',...defaults}
+ const x=get(id)||{t,contract,quantity:1,room:original?.room??(page===8?roomId:page===5&&taskRooms.size===1?[...taskRooms][0]:roomFilter),item:original?.item||original?.name,category:original?.category,date:t===10?day||(month===today().slice(0,7)?today():month+'-01'):t===11?today():'',...defaults}
  modal.innerHTML=`<div class=line><h2>${id?'Edit':'New'} ${types[t].toLowerCase()}</h2>${btn('Close','modal.close()')}</div>${id?btn('Record history','showHistory("'+id+'")'.replaceAll('"',"'")):''}<p id=modified></p><form>
  ${t===8?'<p>Leave a budget blank to use the sum of category allocations. Enter an amount to set a custom target.</p>':''}
  ${editorFields(t,x)}
@@ -946,4 +1007,3 @@ async function login(){
 login()
 
 </script></html>
-
